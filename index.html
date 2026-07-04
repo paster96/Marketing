@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketingmanagement – Klausur-Lerncenter</title>
+<style>
+:root{
+  --bg:#f6f7fb;
+  --bg-card:#ffffff;
+  --bg-alt:#eef0f7;
+  --text:#1c1f2a;
+  --text-muted:#5b6072;
+  --border:#e1e4ee;
+  --accent:#4453d8;
+  --accent-dark:#333fb0;
+  --green:#1a8a4a;
+  --green-bg:#e5f7ec;
+  --red:#c33636;
+  --red-bg:#fbe9e9;
+  --amber:#a8710a;
+  --amber-bg:#fdf1dc;
+  --blue:#2064b0;
+  --blue-bg:#e6f0fb;
+  --radius:12px;
+  --shadow:0 2px 10px rgba(30,34,60,.06);
+  --shadow-lg:0 8px 30px rgba(30,34,60,.12);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.55;
+}
+h1,h2,h3,h4{line-height:1.25;margin:0 0 .5em;}
+p{margin:0 0 .8em;}
+ul{margin:.2em 0 .8em;padding-left:1.3em;}
+li{margin-bottom:.3em;}
+a{color:var(--accent);}
+table{border-collapse:collapse;width:100%;margin:.8em 0 1.2em;font-size:.92em;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table>*{width:max-content;min-width:100%;}
+th,td{border:1px solid var(--border);padding:.5em .6em;text-align:left;vertical-align:top;}
+th{background:var(--bg-alt);}
+
+/* ---------- Layout ---------- */
+.app{display:flex;min-height:100vh;}
+.sidebar{
+  width:320px;flex-shrink:0;background:var(--bg-card);
+  border-right:1px solid var(--border);
+  height:100vh;position:sticky;top:0;overflow-y:auto;
+  padding:16px 12px 60px;
+}
+.sidebar-header{padding:6px 8px 16px;border-bottom:1px solid var(--border);margin-bottom:10px;}
+.sidebar-header h1{font-size:1.05rem;color:var(--accent-dark);}
+.sidebar-header .sub{font-size:.78rem;color:var(--text-muted);}
+.progress-overall{margin-top:10px;}
+.progress-bar-track{background:var(--bg-alt);border-radius:8px;height:8px;overflow:hidden;}
+.progress-bar-fill{background:linear-gradient(90deg,var(--accent),#7c8cf5);height:100%;transition:width .3s;}
+.progress-label{font-size:.72rem;color:var(--text-muted);margin-top:4px;}
+
+.nav-group{margin-bottom:4px;}
+.nav-group-btn{
+  width:100%;display:flex;align-items:center;gap:8px;justify-content:space-between;
+  background:none;border:none;text-align:left;padding:9px 8px;border-radius:8px;
+  font-size:.86rem;font-weight:600;color:var(--text);cursor:pointer;
+}
+.nav-group-btn:hover{background:var(--bg-alt);}
+.nav-group-btn .chev{transition:transform .18s;color:var(--text-muted);font-size:.75em;}
+.nav-group-btn.open .chev{transform:rotate(90deg);}
+.nav-topics{display:none;padding-left:6px;margin:2px 0 8px;}
+.nav-topics.open{display:block;}
+.nav-topic{
+  display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:7px;
+  font-size:.8rem;color:var(--text-muted);cursor:pointer;
+}
+.nav-topic:hover{background:var(--bg-alt);color:var(--text);}
+.nav-topic.active{background:var(--blue-bg);color:var(--accent-dark);font-weight:600;}
+.nav-topic input[type=checkbox]{flex-shrink:0;accent-color:var(--green);}
+.nav-topic .tlabel{flex:1;}
+.nav-divider{height:1px;background:var(--border);margin:10px 4px;}
+.nav-task{
+  display:block;padding:9px 10px;border-radius:8px;font-size:.86rem;font-weight:600;
+  color:var(--text);cursor:pointer;
+}
+.nav-task:hover{background:var(--bg-alt);}
+.nav-task.active{background:var(--accent);color:#fff;}
+
+.main{flex:1;min-width:0;padding:28px 40px 80px;max-width:900px;}
+.topbar{display:none;}
+
+.quote{
+  border-left:3px solid var(--blue);background:var(--blue-bg);color:#164a82;
+  padding:6px 12px;margin:8px 0;font-size:.86rem;border-radius:0 6px 6px 0;
+}
+.inline-note{color:var(--text-muted);font-style:italic;}
+
+/* Bewertungs-Button (eigene Einschätzung: klausurrelevant / eventuell / nicht) */
+.rating-btn{
+  display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;
+  padding:5px 10px;border-radius:20px;border:1px solid var(--border);background:var(--bg-alt);
+  color:var(--text);cursor:pointer;white-space:nowrap;
+}
+.rating-btn:hover{border-color:var(--accent);}
+.rating-dot{font-size:.7rem;line-height:1;}
+.rating-dot.r-unset{color:#b7bccb;}
+.rating-dot.r-relevant{color:var(--green);}
+.rating-dot.r-eventuell{color:var(--amber);}
+.rating-dot.r-nicht{color:var(--red);}
+.nav-rating{
+  flex-shrink:0;border:none;background:none;cursor:pointer;font-size:.7rem;padding:2px;
+  line-height:1;border-radius:6px;
+}
+.nav-rating:hover{background:var(--border);}
+
+.card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px 24px;margin-bottom:20px;box-shadow:var(--shadow);
+}
+.topic-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.topic-header h2{font-size:1.3rem;color:var(--accent-dark);}
+.learned-toggle{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--text-muted);cursor:pointer;white-space:nowrap;}
+.learned-toggle input{accent-color:var(--green);width:16px;height:16px;}
+
+.mnemonic{
+  background:linear-gradient(135deg,#fff8e6,#fef4d6);border:1px dashed #dcb64a;
+  border-radius:10px;padding:12px 16px;margin-top:14px;font-size:.88rem;
+}
+.mnemonic b{color:#8a6410;}
+
+.placeholder{color:var(--text-muted);font-style:italic;background:var(--bg-alt);padding:8px 12px;border-radius:8px;font-size:.85rem;}
+
+/* Aufgaben */
+.subq{margin-bottom:18px;}
+.subq label{display:block;font-weight:600;margin-bottom:6px;font-size:.92rem;}
+textarea{
+  width:100%;min-height:110px;border:1px solid var(--border);border-radius:8px;
+  padding:10px 12px;font-family:inherit;font-size:.92rem;resize:vertical;background:#fbfcfe;
+}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px;}
+.save-hint{font-size:.72rem;color:var(--text-muted);margin-top:4px;height:1.2em;}
+.save-hint.show{color:var(--green);}
+
+.flashcard{
+  border:1px solid var(--border);border-radius:var(--radius);margin-bottom:16px;overflow:hidden;background:var(--bg-card);
+}
+.fc-face{
+  padding:18px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  font-weight:700;color:var(--accent-dark);background:var(--bg-alt);
+}
+.fc-face .hint{font-size:.7rem;font-weight:400;color:var(--text-muted);}
+.fc-def{display:none;padding:16px 20px;border-top:1px solid var(--border);font-size:.9rem;background:#fbfcfe;}
+.fc-def.open{display:block;}
+.fc-own textarea{min-height:70px;margin-top:6px;}
+
+.scenario h3{color:var(--accent-dark);font-size:1.1rem;}
+details.solution{border:1px solid var(--border);border-radius:8px;margin-top:10px;background:var(--bg-alt);}
+details.solution summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:.88rem;color:var(--accent-dark);}
+details.solution .sol-body{padding:0 16px 14px;font-size:.88rem;}
+
+.start-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;}
+.start-tile{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px 18px;cursor:pointer;box-shadow:var(--shadow);
+}
+.start-tile:hover{border-color:var(--accent);}
+.start-tile h3{font-size:.95rem;color:var(--accent-dark);margin-bottom:4px;}
+.start-tile .pct{font-size:.78rem;color:var(--text-muted);}
+
+.menu-btn{
+  display:none;position:fixed;top:14px;left:14px;z-index:50;background:var(--accent);color:#fff;
+  border:none;border-radius:8px;width:40px;height:40px;font-size:1.1rem;box-shadow:var(--shadow-lg);
+}
+.overlay{display:none;position:fixed;inset:0;background:rgba(20,22,35,.4);z-index:39;}
+
+@media (max-width:900px){
+  .menu-btn{display:block;}
+  .sidebar{
+    position:fixed;left:0;top:0;z-index:40;transform:translateX(-100%);transition:transform .22s;
+    box-shadow:var(--shadow-lg);
+  }
+  .sidebar.open{transform:translateX(0);}
+  .overlay.show{display:block;}
+  .main{padding:70px 16px 60px;max-width:100%;}
+  .start-grid{grid-template-columns:1fr;}
+  .card{padding:16px 16px;}
+}
+</style>
+</head>
+<body>
+
+<button class="menu-btn" id="menuBtn">☰</button>
+<div class="overlay" id="overlay"></div>
+
+<div class="app">
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h1>📘 Marketingmanagement</h1>
+      <div class="sub">Klausur-Lerncenter · 11.07.</div>
+      <div class="progress-overall">
+        <div class="progress-bar-track"><div class="progress-bar-fill" id="overallFill" style="width:0%"></div></div>
+        <div class="progress-label" id="overallLabel">0 / 0 Themen gelernt</div>
+      </div>
+    </div>
+    <div id="navContainer"></div>
+    <div class="nav-divider"></div>
+    <div id="navTasks"></div>
+  </nav>
+
+  <main class="main" id="main"></main>
+</div>
+
+<script>
+/* =========================================================
+   DATENGRUNDLAGE
+   ========================================================= */
+
+function quote(html){
+  return `<div class="quote">${html}</div>`;
+}
+function note(html){
+  return `<em class="inline-note">(${html})</em>`;
+}
+
+const SECTIONS = [
+{
+  id:'grundlagen', title:'1. Grundlagen',
+  topics:[
+    {id:'marketingdefinition', title:'Marketingdefinition', body:`
+      <p>Marketing wird als <strong>duales Führungskonzept</strong> verstanden: einerseits als gleichberechtigte Unternehmensfunktion (neben Produktion, Finanzen etc.), andererseits als übergeordnetes <strong>Leitbild des Managements</strong> ("shared values"). Kurzformel: <strong>Marketing ist marktorientierte Unternehmensführung</strong> (Winkelmann 2012).</p>
+      <p>Theodore Levitt: "Aufgabe des Unternehmens ist es, Kunden aufzubauen, keine Produkte und keine Dienstleistungen." – Kundenorientierung steht über Produktorientierung.</p>
+      <p>Erweiterte Definition (Kalka &amp; Abel 2018): Marketing = umfassende Ausrichtung aller Unternehmensaktivitäten auf Kunden/Kundensegmente und deren Erwartungen, mit dem Ziel der Kundenbindung zur Erreichung übergeordneter Unternehmensziele.</p>
+      <p><strong>Abgrenzung verwandter Konzepte:</strong> Customer-Relationship-Management (CRM) – je nach Definition eng (nur technische/IT-Komponenten) oder weit gefasst (umfassende Strategie zur Kundengewinnung/-bindung mit <em>selektiven</em> Kunden); Customer-Journey-Management (CJM); Customer-Experience-Management (CEM/CXM).</p>
+    `, mnemonic:`Merke: <b>"Kein Produkt ohne Kunde"</b> – Levitts Satz ist die Eselsbrücke: Nicht das Produkt, sondern der aufgebaute Kunde ist das Ziel von Marketing.`},
+
+    {id:'strategie-taktik', title:'Strategie, Taktik &amp; Marketingziele', body:`
+      <p><strong>Strategie</strong> legt den Handlungsrahmen/die Route fest ("Wie kommen wir dahin?"), damit operative Instrumente zielführend eingesetzt werden. Die operative Ebene setzt die strategische Entscheidung um.</p>
+      <table><tr><th>Strategie</th><th>Taktik</th></tr>
+      <tr><td>strukturbestimmend, konstitutiv</td><td>ablaufbestimmend, situativ</td></tr>
+      <tr><td>mittel-/langfristig</td><td>kurzfristig</td></tr>
+      <tr><td>schwer korrigierbar</td><td>leicht korrigierbar</td></tr>
+      <tr><td>Effektivität: "die richtigen Dinge tun"</td><td>Effizienz: "die Dinge richtig tun"</td></tr></table>
+      <p>Merksatz: <strong>"Strategien sind der Weg zum Ziel."</strong> Prozesskette: Ziele → Strategien → operative Umsetzung → Kontrolle (mit Feedback-Schleife).</p>
+      <p><strong>Marketingziele:</strong> marktpsychologische Ziele (Markenbekanntheit, Image, Zufriedenheit, Treue – benötigen Hierarchisierung) vs. marktökonomische Ziele (Absatzmenge, Preis, Kosten → <strong>Deckungsbeitrag: DB = X·P − K</strong>, wobei X=Menge, P=Preis, K=Kosten).</p>
+      <p><strong>Zielbildung im strategischen Marketing:</strong> Oberziele → strategische Analyse (u.a. SWOT) → Geschäftsfeldstrategien → marktorientierte Zielsetzung, mit Rückkopplung.</p>
+    `, mnemonic:`Eselsbrücke Strategie vs. Taktik: <b>"Strategie = Richtige Dinge, Taktik = Dinge richtig"</b> – E wie Effektivität kommt vor E wie Effizienz, genau wie Strategie vor Taktik steht.`},
+
+    {id:'operatives-marketing-7ps', title:'Operatives Marketing – die 7 Ps', body:`
+      ${quote('Vorsicht: Die "Sieben Perspektiven der Wissenschaftsdisziplin Marketing" (Homburg) sind NICHT dasselbe wie die "7 Ps" des operativen Marketing/Marketing-Mix – beide heißen "sieben", meinen aber komplett andere Dinge!')}
+      <p>Die 7 Ps (nach Magrath 1986) bilden den <strong>Marketing-Mix</strong>:</p>
+      <ul>
+        <li><strong>Product</strong> (Leistungspolitik): Leistungskern, Verpackung, Markierung, Zusatzdienstleistungen, Innovation/Modifikation/Elimination</li>
+        <li><strong>Price</strong> (Kontrahierungspolitik): monetäre/nicht-monetäre Kosten – Preis, Rabatte, Kredite, psychische Kosten</li>
+        <li><strong>Place</strong> (Vertriebspolitik): akquisitorisch (Vertriebssystem, Verkauf, Kanäle) und logistisch (Vertriebslogistik)</li>
+        <li><strong>Promotion</strong> (Kommunikationspolitik): klassische Werbung, Verkaufsförderung, Messen, PR, Social Media, Sponsoring</li>
+        <li><strong>Personnel</strong> (Personalpolitik): quantitativ (Anzahl/Verfügbarkeit) und qualitativ (Know-how, Auftreten, Empathie) – besonders wichtig wegen des <strong>Uno-actu-Prinzips</strong></li>
+        <li><strong>Physical Evidence</strong> (Ausstattungspolitik): Servicescape – Ambiente, Raum/Funktion, Zeichen/Symbole → beeinflusst Wahrnehmung und Verhalten von Personal &amp; Kunden</li>
+        <li><strong>Process</strong> (Prozesspolitik): v.a. bei Dienstleistungen zentral, da der externe Faktor (Kunde) integriert werden muss – Qualität, Koordination, Flexibilität</li>
+      </ul>
+      <p>Alle 7 Ps münden im Marketing-Mix, der auf Teilmärkte/Kundengruppen zugeschnitten wird. Die klassischen 4 Ps (Product, Price, Place, Promotion) werden bei Dienstleistungen um Personnel, Physical Evidence und Process zu den <strong>7 Ps</strong> erweitert.</p>
+      <p><strong>Arten des kommerziellen Marketing</strong> (B2C/B2B): Kommerzielles Marketing gliedert sich in Konsumgüter-, Dienstleistungs- und Investitionsgütermarketing, jeweils mit B2C- bzw. B2B-Fokus. ${note('Eigene Notiz: "Einteilung kennen!"')}</p>
+    `, mnemonic:`Eselsbrücke 7 Ps: <b>"Preis-Prof Peter Plant Post-its Persönlich Prozessiert"</b> → Price, Product, Place, Promotion, Physical Evidence, Personnel, Process. Oder einfacher: die "Dienstleistungs-3" (Personnel, Physical Evidence, Process) beginnen alle wie Personal, Praxis(-Raum), Prozess.`},
+  ]
+},
+{
+  id:'institutionell', title:'2. Institutionelle Besonderheiten',
+  topics:[
+    {id:'dienstleistungsmerkmale', title:'Dienstleistungsmarketing – Grundlagen', body:`
+      ${quote('Eigener Merksatz (generell, gilt fürs ganze Skript): "Grüne Boxen immer besonders wichtig" – überall wo im Original-Foliensatz eine grün hinterlegte Definitionsbox steht, ist der Inhalt besonders zu beachten.')}
+      <p><strong>"Es gibt keine Branche, in der Dienstleistungen keine Rolle spielen!"</strong> Der Dienstleistungsanteil steigt von reinen Konsumgütern (Milch) über Investitionsgüter (Fertigungsmaschine) bis zu reinen Dienstleistungen (ärztliche Beratung). ${note('Eigene Notiz: "Zwei Beispiele einordnen und erklären können!"')}</p>
+      <p><strong>Definition Dienstleistungen</strong> (grüne Box, Originalwortlaut): "Dienstleistungen sind selbständige, marktfähige Leistungen, die mit der Bereitstellung und/oder dem Einsatz von Leistungsfähigkeiten verbunden sind (<strong>Potenzialorientierung</strong>). Interne und externe Faktoren werden im Rahmen des Erstellungsprozesses kombiniert (<strong>Prozessorientierung</strong>). Die Faktorenkombination des Dienstleisters erfolgt mit dem Ziel, an den externen Faktoren nutzenstiftende Wirkungen zu erzielen (<strong>Ergebnisorientierung</strong>)."</p>
+      <p><strong>ISO-Leistungslinie</strong> (Beispiel Gastronomie): zeigt den Aktivitätsgrad von Nachfrager vs. Anbieter – von "Lebensmittel selbst ernten" (maximale Nachfrager-Aktivität) bis "Lieferservice" (maximale Anbieter-Aktivität).</p>
+      <p><strong>Subjektive Qualitätseinschätzung:</strong> Dienstleistungen bestehen überwiegend aus Erfahrungs- und Vertrauenseigenschaften (schwer vor dem Kauf beurteilbar, z.B. ärztliche Diagnose, Rechtsberatung), während materielle Güter meist Sucheigenschaften haben (vorab prüfbar, z.B. Kleidung). Das erklärt die höhere wahrgenommene Kaufunsicherheit bei Dienstleistungen.</p>
+      <p><strong>Dienstleistungsmanagement-Modell:</strong> Potenzial (Fähigkeit/Bereitschaft zur Leistung) → Prozess (Integration des externen Faktors) → Ergebnis (materielle/immaterielle Wirkung) → Markt (abweichendes Nachfrageverhalten), unterteilt in Vorkauf-, Kauf- und Nachkaufphase.</p>
+    `, mnemonic:`Eselsbrücke Dienstleistungsdefinition: <b>"PPE"</b> – Potenzial, Prozess, Ergebnis – wie "Personal-Prozess-Endresultat".`},
+
+    {id:'uno-actu', title:'Uno-actu-Prinzip', body:`
+      <p>Im Originalskript wird das Uno-actu-Prinzip nur an einer Stelle erwähnt, ohne eigene vollständige Definition: <em>"Das Uno-actu-Prinzip macht die Bedeutung von geeignetem Personal während der Leistungserbringung deutlich."</em></p>
+      <p>[Platzhalter: Eine vollständige, im Skript ausformulierte Definition (z. B. zeitliches Zusammenfallen von Produktion und Konsum einer Dienstleistung) ist in den bereitgestellten Unterlagen nicht enthalten – bitte mit Vorlesungsmitschrift ergänzen.]</p>
+      <p>Konsequenz laut Skript: Weil Erbringung und "Verbrauch" der Dienstleistung eng zusammenhängen, ist die <strong>Personalpolitik</strong> (quantitativ: Anzahl/Verfügbarkeit; qualitativ: Know-how, Erscheinung, Empathie) besonders bedeutsam – schlecht geschultes Personal kann eine Dienstleistung nicht "nachträglich" reparieren, wie man ein fehlerhaftes Produkt austauschen könnte.</p>
+    `, mnemonic:`Eselsbrücke: <b>"Uno-actu = ein Akt"</b> – Herstellung und Nutzung passieren im selben Moment, deshalb zählt bei Dienstleistungen jede Sekunde des Personal-Kontakts.`},
+
+    {id:'internes-externes-interaktives', title:'Internes / Externes / Interaktives Marketing', body:`
+      <p>Das <strong>Dienstleistungsmarketing-Dreieck</strong> verbindet drei Akteure: Unternehmen – Mitarbeiter – Kunden, über drei Marketing-Richtungen:</p>
+      <ul>
+        <li><strong>Internes Marketing</strong> (Unternehmen → Mitarbeiter): insbesondere personalpolitische Instrumente</li>
+        <li><strong>Externes Marketing</strong> (Unternehmen → Kunden): der klassische Marketing-Mix (7 Ps)</li>
+        <li><strong>Interaktives Marketing</strong> (Mitarbeiter ↔ Kunden): direkte Interaktion bei der Leistungserbringung</li>
+      </ul>
+      ${quote('Eigene Randnotiz: "Unterschied internes – externes Marketing kennen"')}
+      ${quote('Eigene Randnotiz: "Interaktives Marketing wird nicht in der Klausur abgefragt"')}
+    `, mnemonic:`Eselsbrücke: <b>"Intern = Innen (Team), Extern = Außen (Kunde über Mix), Interaktiv = Dazwischen (Begegnung)"</b> – aber nur die ersten beiden für die Klausur lernen!`},
+  ]
+},
+{
+  id:'konsument-aktivierung', title:'3.1 Aktivierende Prozesse',
+  topics:[
+    {id:'aktivierung', title:'Aktivierung – Grundlagen', body:`
+      <p>Aktivierung der Empfänger ist Voraussetzung für Werbewirkung – je höher die Aktivierung, desto effizienter die Verarbeitung der Werbebotschaft. Sie kann durch physische, emotionale oder kognitive Reize ausgelöst werden. Längere Werbebotschaften werden nur effizient verarbeitet, wenn die Aktivierung durchgehend aufrechterhalten wird.</p>
+      <p>Wichtig: Es gibt große <strong>interpersonale Unterschiede</strong> in Reizwirkungen – deshalb sollten zielgruppenspezifische Reize gewählt werden.</p>
+      <p>Bestimmungsfaktoren des Käuferverhaltens gliedern sich in <strong>interpersonelle</strong> (Kultur, Normen, Gruppen, Familie) und <strong>intrapersonelle</strong> Faktoren mit steigendem Komplexitätsgrad: Aktivierung/Involvement → Emotion → Motiv → Einstellung → Werte → Persönlichkeit.</p>
+    `, mnemonic:`Merke die Kette: <b>"Auto Erschreckt Manuel Enorm"</b> = Aktivierung → Emotion → Motiv → Einstellung (steigender Komplexitätsgrad).`},
+
+    {id:'involvement', title:'Involvement', body:`
+      ${quote('Eigene Randnotiz direkt am Titel: "Fragt er gerne in der Klausur ab." + rotes Ausrufezeichen an der Definition.')}
+      <p><strong>Definition:</strong> Involvement ist eine spezielle, zielgerichtete Form der Aktivierung zur Suche, Aufnahme, Verarbeitung und Speicherung von Informationen. ${quote('Eigene Merkformel: "Grad der Ich-Beteiligung!"')}</p>
+      <p><strong>4 Arten von Involvement:</strong></p>
+      <ul>
+        <li><strong>Langfristiges Involvement:</strong> über längere Zeit bestehendes Interesse (z. B. Bau eines Eigenheims)</li>
+        <li><strong>Situatives Involvement:</strong> vorübergehendes Interesse, sinkt nach dem Kauf (z. B. Kaugummi)</li>
+        <li><strong>Kognitives Involvement:</strong> Nachdenken über zielverbundene Informationen (z. B. alles über ein Auto wissen wollen)</li>
+        <li><strong>Affektives Involvement:</strong> Bereitschaft zu hoher emotionaler Energie/Gefühlsintensität</li>
+      </ul>
+      <p><strong>High vs. Low Involvement:</strong> abhängig davon, wie wichtig/risikobehaftet ein Kauf ist. ${quote('Eigene Notiz: "Ist abhängig von dem Betrachter" – Involvement ist subjektiv, nicht objektiv am Produkt festgemacht.')}</p>
+    `, mnemonic:`Eselsbrücke: <b>"Involvement = Ich-Volle-Bewegung"</b> – je mehr "Ich" involviert ist, desto höher das Involvement (Grad der Ich-Beteiligung).`},
+
+    {id:'emotion', title:'Emotion', body:`
+      <p><strong>Definition:</strong> Emotionen sind subjektiv wahrgenommene und interpretierte innere Erregungszustände. Erst durch kognitive Verarbeitung entstehen emotionale Erlebnisse.</p>
+      <p><strong>3 Dimensionen:</strong> Stärke (Intensität der Erregung), Richtung (angenehm/unangenehm), Qualität (subjektive Assoziation wie Angst, Liebe, Freude).</p>
+      <p><strong>10 primäre Emotionen nach Izard:</strong> Schuldgefühl, Interesse, Freude, Zorn, Geringschätzung, Überraschung, Scham, Ekel, Furcht, Kummer/Schmerz.</p>
+      ${quote('Eigene Randnotiz: "Drei Emotionen für die Klausur kennen" und "Nur 3 von 10 positiv." – welche genau positiv sind, benennt das Skript nicht explizit [Platzhalter: vermutlich Interesse, Freude, Überraschung – bitte mit eigener Mitschrift abgleichen].')}
+      <p><strong>Ansatzpunkte zur Emotionalisierung:</strong> Bilder, Worte, Duftstoffe, Musik – Ziel: multisensuales Konsumerlebnis.</p>
+    `, mnemonic:`Eselsbrücke Izard-Liste: <b>"Sie Interessiert Freude, Zorn Geringschätzt Überraschte Scham, Ekel, Furcht &amp; Kummer"</b> – und merke: nur 3 davon sind positiv!`},
+
+    {id:'motiv', title:'Motiv', body:`
+      <p><strong>Definition:</strong> Motive = wahrgenommener Mangelzustand, der die Veranlassung einschließt, nach Möglichkeiten der Mangelbeseitigung zu suchen. Vereinfacht: <strong>Motive = Emotionen mit kognitiver Handlungsorientierung.</strong></p>
+      <p><strong>Antriebskräfte:</strong> primär (physiologisch/angeboren: Hunger, Durst, Sexualität) vs. sekundär (erlernt: Prestige, Geselligkeit, Erfolg, Abwechslung).</p>
+      <p><strong>Maslowsche Bedürfnispyramide</strong> (8-stufig): Physiologische Bedürfnisse → Sicherheit → Soziale Bedürfnisse → Individualbedürfnisse → Kognitive Bedürfnisse → Ästhetische Bedürfnisse → Selbstverwirklichung → Transzendenz.</p>
+      ${quote('Eigene Notiz: "Unsere Motive sind gesteuert durch unsere Bedürfnisse, die noch nicht befriedigt sind."')}
+      <p>Vereinfachte 5-Stufen-Version (Homburg 2020): Wachstumsbedürfnisse (Selbstverwirklichung, Anerkennung) vs. Defizitärbedürfnisse (Soziale Bedürfnisse, Sicherheit, Existenz) – jeweils mit Marketing-Ansprachebeispielen (z. B. Luxusauto als Statussymbol für "Anerkennung").</p>
+    `, mnemonic:`Eselsbrücke: <b>"Motiv = Mangel + Marschbefehl"</b> – ein Mangel allein ist noch keine Handlung, erst der "Marschbefehl" (Veranlassung, aktiv zu werden) macht daraus ein Motiv.`},
+
+    {id:'einstellung-ev', title:'Einstellung &amp; E-V-Hypothese', body:`
+      <p><strong>Definition Einstellung:</strong> Bereitschaft zur positiven oder negativen Bewertung eines Einstellungsobjektes (Kroeber-Riel: subjektiv wahrgenommene Eignung eines Gegenstandes zur Bedürfnisbefriedigung). Vereinfacht: <strong>Einstellung = Motiv + kognitive Gegenstandsbeurteilung.</strong> Drei Eigenschaften: Objektbezug, Erworbenheit, Systemcharakter.</p>
+      ${quote('Stärkste Hervorhebung im gesamten Skript: rotes Ausrufezeichen + deutliche Unterstreichung direkt am Titel "E-V-Hypothese"!')}
+      <p><strong>E-V-Hypothese: Die Einstellung bestimmt das Verhalten!</strong> ${quote('Eigene Merkformel: "Einstellungen prägen das Verhalten – EV Hypothese"')}</p>
+      <p>Empirische Studien bestätigen den starken Einfluss von Einstellungen auf Verhalten (situative Rahmenbedingungen sind aber ergänzend zu beachten). Einstellungsmessung dient u. a. der Analyse von Produkt-/Firmenimages, Ideengenerierung, Neu-/Umpositionierung und Marketing-Erfolgskontrolle. ${quote('Eigener Zusatz: "Image und Einstellung synonym" – beide Begriffe werden im Marketing gleichbedeutend verwendet.')}</p>
+      <p><strong>Zusammenfassender Wirkungspfad</strong> (Krombacher-Beispiel): Aktivierung (Naturbild) → Emotion (Frische/Natürlichkeit) → Motivation (frisches Bier trinken wollen) → Einstellung (positive Einstellung zu Krombacher) → laut E-V-Hypothese → Verhalten/Kauf.</p>
+    `, mnemonic:`Die wichtigste Eselsbrücke im ganzen Skript: <b>"E-V = Einstellung Verursacht Verhalten"</b>.`},
+  ]
+},
+{
+  id:'konsument-kognitiv', title:'3.2 Kognitive Prozesse',
+  topics:[
+    {id:'gedaechtnismodell', title:'Gedächtnismodell &amp; Informationsspeicher', body:`
+      <p><strong>Kognitive Prozesse</strong> = menschliche Informationsaufnahme und -speicherung (Gedächtnis, Lernen).</p>
+      <p>Modell (Kroeber-Riel/Weinberg): Reize → <strong>Sensorischer Informationsspeicher (SIS)</strong> → <strong>Kurzzeitspeicher (KZS)</strong> ↔ <strong>Langzeitspeicher (LZS)</strong> → Output.</p>
+      <ul>
+        <li><strong>SIS:</strong> sehr große Kapazität, sehr kurze Dauer (bis 1 Sek.), selektiert/wandelt Sinneseindrücke in bioelektrische Impulse.</li>
+        <li><strong>KZS (Arbeitsspeicher):</strong> eng begrenzt – nur ca. 20 Informationseinheiten in 5 Sekunden verarbeitbar; nicht übernommene Information wird gelöscht.</li>
+        <li><strong>LZS:</strong> extrem große Kapazität. <strong>Interferenztheorie:</strong> gespeicherte Information wird nie gelöscht – "Vergessen" ist nur mangelnder Zugriff durch Überlagerung (Interferenz).</li>
+      </ul>
+      <p><strong>Gedächtnissysteme:</strong> automatisch (prozedural: Alltagsroutinen; Priming: Wiedererkennung durch unbewusste Vorprägung) vs. bewusst (perzeptuell: Bekanntheit; Wissenssystem: Fakten; episodisch: Erlebnisse mit Gefühlsbewertung).</p>
+    `, mnemonic:`Eselsbrücke Speicherkette: <b>"SIS kurz, KZS knapp, LZS lebenslang"</b>.`},
+
+    {id:'kognitive-dissonanz', title:'Kognitive Dissonanz', body:`
+      <p><strong>Definition:</strong> Kognitive Dissonanzen manifestieren sich als Informationskonflikte – inkonsistente Informationen über denselben Sachverhalt lösen Unbehagen aus. Vor allem nach dem Kauf tritt <strong>Nachkaufdissonanz</strong> auf, wenn sich die Entscheidung durch Mängel oder positive Infos über Alternativen als falsch herausstellt.</p>
+      <p><strong>3 Dissonanzreduktionsstrategien:</strong></p>
+      <ul>
+        <li>Selektive Wahrnehmung (nur passende Infos werden wahrgenommen)</li>
+        <li>Veränderung von Informationen (z. B. Glaubwürdigkeit einer Quelle relativieren)</li>
+        <li>Verdrängung/Unterstellung konträrer Interessen</li>
+      </ul>
+      <p><strong>Anwendung in der Werbung:</strong> Nachkaufdissonanz gezielt erzeugen (Eintauschaktionen gegen Konkurrenzgeräte) oder bei eigenen Käufern die Entscheidung bestätigen (After-Sales-Aktionen, Bestandskunden-Mailings).</p>
+    `, mnemonic:`Eselsbrücke: <b>"Dissonanz = Da stimmt was nicht"</b> – das ungute Gefühl nach dem Kauf, wenn zwei Infos nicht zusammenpassen.`},
+
+    {id:'blickaufzeichnung', title:'Blickaufzeichnung &amp; Informationsaufnahme', body:`
+      <p><strong>Fovea:</strong> Netzhautzentrum – scharfes Sehen &amp; Farbwahrnehmung ("foveales Sehen"). Randbereiche: reduzierte Sehschärfe ("parafoveal"). Peripherie: nur Licht-/Bewegungswahrnehmung.</p>
+      <p><strong>Fixationen</strong> = Übernahme ins Kurzzeitgedächtnis. <strong>Saccaden</strong> = Sprünge zwischen Fixationen, kaum Informationsaufnahme.</p>
+      <p><strong>Erkenntnisse für die Werbung:</strong> Bilder machen mind. ¼ der Anzeige aus, werden zuerst und am längsten fixiert (höhere Behaltensquote); Texte am besten rechts neben/unter einem Bild platzieren; oben wird mehr fixiert als unten, oben-links am meisten. Fazit: Anpassung an gewohnheitsmäßiges Blickverhalten + aktivierende visuelle Reize steigern die Informationsaufnahme.</p>
+    `, mnemonic:`Eselsbrücke: <b>"Fixation = Festhalten, Saccade = Sprung"</b> – nur beim Festhalten wird wirklich etwas aufgenommen.`},
+
+    {id:'produktbeurteilung', title:'Informationsverarbeitung &amp; Produktbeurteilung', body:`
+      <p>Informationsverarbeitung (Wahrnehmen, Denken, Entscheiden) = Ordnen und Bewerten von Produktinformationen → Qualitätsurteil.</p>
+      <p><strong>3 Determinanten der Produktbeurteilung:</strong></p>
+      <ul>
+        <li>Aktuelle Informationen aus der Produktdarbietung (z. B. Label "light", "bio", "Premium")</li>
+        <li>Gespeicherte produktbezogene Informationen/Erfahrungen und Erwartungen</li>
+        <li>Kognitivprogramme: einfache psychologische Programme (Denkschablonen, Schluss von einem Merkmal aufs andere) vs. komplexe Programme (kognitive Algebra, systematische Beurteilung)</li>
+      </ul>
+      <p>Durchgängiges Skriptbeispiel: Ritter-Sport-Schokolade – quadratische Form → Schluss auf Modernität, Slogan "Quadratisch, praktisch, gut" als Schlüsselinformation.</p>
+    `, mnemonic:`Eselsbrücke: <b>"Aktuell + Gespeichert + Programm = Urteil"</b>.`},
+  ]
+},
+{
+  id:'konsument-neuro', title:'3.3 Consumer Neuroscience',
+  topics:[
+    {id:'consumer-neuroscience-def', title:'Consumer Neuroscience – Definition', body:`
+      <p><strong>Definition:</strong> Consumer Neuroscience ist ein interdisziplinäres Wissenschaftsgebiet, das mit Hilfe neurowissenschaftlicher Forschungsmethoden marketing-relevantes Konsumentenverhalten näher ergründen will (Leitfrage: "Marketing + Neurowissenschaften = Mehrwert?").</p>
+      <p><strong>Methoden:</strong> fMRT (funktionelle Magnetresonanztomographie) – rote/gelbe Bereiche zeigen überdurchschnittliche Hirnaktivierung.</p>
+    `, mnemonic:`Eselsbrücke: <b>"Neuro-Marketing = Kopf-Kino für Konsum"</b>.`},
+
+    {id:'limbisches-system', title:'Limbisches System', body:`
+      <p><strong>Definition:</strong> Ansammlung von Strukturen, mittig im Gehirn oberhalb des Kleinhirns gelegen. Beteiligt an der Steuerung von Emotionen, Motivationen und insbesondere der Triebsteuerung (Flucht, Fressen, Kampf, Sexualverhalten).</p>
+      <p>Zugehörige Strukturen: (anteriorer) cingulärer Kortex, Orbitofrontaler/Ventromedialer Kortex, Hypothalamus, Amygdala, Hippocampus, Thalamus, Fornix, Nucleus accumbens u. a.</p>
+    `, mnemonic:`Eselsbrücke: <b>"Limbisch = Limbo-Tanz der Gefühle"</b> – das Zentrum, wo Emotionen und Triebe "tanzen".`},
+
+    {id:'dual-processing', title:'Dual-Processing (Strack &amp; Deutsch)', body:`
+      <p>Zwei-Prozess-Modell des Verhaltens, das parallel abläuft:</p>
+      <ul>
+        <li><strong>Reflektives System:</strong> Wahrnehmung → kognitive Prozesse (Mindset) → vorgefasste Meinung → Verhaltensschema</li>
+        <li><strong>Impulsives System:</strong> Wahrnehmung → automatisch gerichtete Aufmerksamkeit → motivationale Orientierung → Verhaltensschema → Verhalten</li>
+      </ul>
+      <p>Beide Systeme beeinflussen gemeinsam das resultierende Verhalten – Menschen handeln also nie nur rein rational oder rein impulsiv.</p>
+    `, mnemonic:`Eselsbrücke: <b>"Reflektiv = Reden mit sich selbst, Impulsiv = Ihgendwie sofort"</b> – R kommt vor I wie "Reden" vor "Instinkt".`},
+  ]
+},
+{
+  id:'konsument-umwelt', title:'3.4 Umweltdeterminanten',
+  topics:[
+    {id:'umweltvariablen', title:'System der Umweltvariablen', body:`
+      <p>Umwelt gliedert sich in <strong>physische</strong> und <strong>soziale</strong> Umwelt, jeweils in <strong>nähere</strong> und <strong>weitere</strong> Umwelt (Kriterium: Kontakthäufigkeit), jeweils weiter in <strong>real</strong> und <strong>medial</strong> (Kriterium: Kontaktkanal).</p>
+      <p>Beispiele: physisch-näher-real = eigenes Büro; physisch-näher-medial = Foto als Hintergrund; sozial-weiter-real = Dozent hält Vorlesung; sozial-weiter-medial = Interview mit dem Dozenten in der Zeitung.</p>
+    `, mnemonic:`Eselsbrücke: <b>"Physisch/Sozial × Nah/Fern × Echt/Medial"</b> – drei Achsen, die jede Umwelt-Situation einordnen.`},
+
+    {id:'gruppen-bezugsgruppen', title:'Gruppeneinflüsse &amp; Meinungsführer', body:`
+      <p><strong>Soziale Gruppe:</strong> Personen mit dauerhaften wechselseitigen Interaktionen, Zusammengehörigkeitsgefühl, gemeinsamen Zielen, engem Beziehungs-/Rollengefüge.</p>
+      <p><strong>Bezugsgruppe:</strong> alle Gruppen, nach denen ein Individuum sein Verhalten ausrichtet bzw. die Normen liefern – übt Konformitätsdruck über <strong>komparative Funktionen</strong> (Vergleichsmaßstäbe) und <strong>normative Funktionen</strong> (Normen + Sanktionen) aus.</p>
+      <p>Einfluss auf Produkt-/Markenwahl ist am stärksten bei "öffentlichen Luxusgütern" (z. B. Golfklub, Motorjacht) und am schwächsten bei "privaten Notwendigkeiten" (z. B. Matratze).</p>
+      <p><strong>Meinungsführer:innen:</strong> Relaisfunktion (leiten Massenmedien-Infos an weniger aktive Bevölkerung weiter) und Verstärkerfunktion; hohe Innovationsfreudigkeit und Risikobereitschaft.</p>
+    `, mnemonic:`Eselsbrücke: <b>"Bezugsgruppe = Kompass"</b> – sie liefert die Richtung (komparativ) und die Leitplanken (normativ) für das eigene Verhalten.`},
+
+    {id:'werte-gesellschaft', title:'Werte &amp; gesellschaftliche Einflüsse', body:`
+      <p><strong>Wertekategorien-Modell</strong> (Vinson/Scott/Lamont): Individuelles Überzeugungssystem in 3 Ebenen von zentral bis peripher: <strong>Globale Werte</strong> (Dutzende, zentral verankert, schwer veränderbar) → <strong>Bereichsspezifische Werte</strong> (Hunderte) → <strong>Bewertungen von Produktattributen/Einstellungen</strong> (Tausende, peripher, leichter veränderbar).</p>
+      <p><strong>Gesellschaftliche Trends:</strong> zunehmende Individualisierung, Kritik-/Ökologieorientierung (Sustainability, aber auch Gegentrend: Ignoranz/Fatalismus), steigende Freizeit-/Erlebnis-/Wellnessorientierung.</p>
+      <p><strong>Konsumverhalten historisch:</strong> Linear ("Qualität oder Preis") → Hybrid ("hier Luxus, da Discount") → Multioptional ("sowohl als auch, mal so – mal so").</p>
+    `, mnemonic:`Eselsbrücke Werteebenen: <b>"Global bewegt sich kaum, Attribut ändert sich laufend"</b> – je zentraler der Wert, desto stabiler.`},
+
+    {id:'kaufentscheidungstypologien', title:'Kaufentscheidungstypologien', body:`
+      <p>Vier Typen mit steigendem Involvement/Info-Bedarf:</p>
+      <ul>
+        <li><strong>Extensiv:</strong> hoher Info-Bedarf, aufwendige Verarbeitung, lange Dauer (z. B. Erstkauf)</li>
+        <li><strong>Limitiert (vereinfacht):</strong> mittlerer Info-Bedarf, nur wenige Alternativen aus dem "evoked set" geprüft, anspruchsniveau-erfüllend statt optimal</li>
+        <li><strong>Habitualisiert:</strong> geringer Info-Bedarf, schnelle risikoarme Käufe, hohe Marken-/Produkttreue; steigt mit Alter, sinkt mit sozialem Status</li>
+        <li><strong>Impulsiv:</strong> emotional, spontan, geringe kognitive Steuerung</li>
+      </ul>
+      <p>Typischer Ablauf: extensiv → limitiert → habitualisiert (Lernprozess über wiederholte Käufe).</p>
+    `, mnemonic:`Eselsbrücke: <b>"E-L-H-I: Erst Lange Hinschauen, Irgendwann Impulsiv"</b> – vom aufwendigen Erstkauf zum spontanen Griff ins Regal.`},
+
+    {id:'sr-sor-modelle', title:'S-R-Modell, S-O-R-Modell &amp; Howard/Sheth', body:`
+      <p><strong>S-R-Modell (Stimulus-Response):</strong> einfaches "Blackbox"-Modell – nur Reiz (Marketingaktivität) und beobachtbare Reaktion (Absatzmenge) werden betrachtet, ohne innere Prozesse zu erklären.</p>
+      <p><strong>Erweitertes S-R-Modell:</strong> unterscheidet endogene (z. B. sozioökonomische Merkmale) und exogene Einflussfaktoren (kontrollierbar = eigene Marketingmaßnahmen; nicht kontrollierbar = sonstige Umwelt); Blackbox = "hypothetische Konstrukte" (Motive, Einstellungen).</p>
+      <p><strong>S-O-R-Modell (Stimulus-Organismus-Response):</strong> erweitert um den "Organismus" – die inneren psychischen Prozesse des Konsumenten.</p>
+      <p><strong>Modell von Howard/Sheth</strong> (S-O-R, Totalmodell des Konsumentenverhaltens): S = Input (kommerzielle/soziale Informationsquellen) → O = hypothetische Konstrukte (Wahrnehmungskonstrukte: Aufmerksamkeit, Suchverhalten; Lernkonstrukte: Motive, Einstellung, Markenkenntnis) → R = Output (Aufmerksamkeit, Kaufabsicht, Kauf). Vorteil: geschlossener Bezugsrahmen; Nachteil: schwer operationalisierbar.</p>
+    `, mnemonic:`Eselsbrücke: <b>"S-R = Schwarze Röhre, S-O-R = Offene Röhre"</b> – beim S-O-R-Modell schaut man ins Innere (Organismus) hinein.`},
+  ]
+},
+{
+  id:'strategie-analyse', title:'4.1 Strategische Analyseinstrumente',
+  topics:[
+    {id:'relevanter-markt', title:'Relevanter Markt', body:`
+      <p><strong>Definition</strong> (EU-Kommission): Kombination aus sachlich relevantem Markt (austauschbare/substituierbare Produkte aus Verbrauchersicht) und räumlich/geografisch relevantem Markt (Gebiet mit homogenen Wettbewerbsbedingungen).</p>
+      <p>Alternative Definition: Tauschgruppe von Anbietern/Nachfragern, deren Verhalten von Nicht-Gruppenmitgliedern nicht spürbar beeinflusst wird. Abgrenzung: <strong>sachlich, räumlich, zeitlich.</strong></p>
+      <p>Der relevante Markt ist der Ausgangspunkt für die gesamte SWOT-Analyse (externe Chancen-Risiken- und interne Stärken-Schwächen-Analyse setzen darauf auf).</p>
+    `, mnemonic:`Eselsbrücke: <b>"SRZ"</b> – Sachlich, Räumlich, Zeitlich abgrenzen.`},
+
+    {id:'pestel', title:'PESTEL-Analyse', body:`
+      ${quote('Eigene Randnotiz (rot, unterstrichen, 3x!): "Erweiterung: PESTEL-Analyse!!!" – erscheint zweimal im Skript. Das reine PEST-Modell (4 Faktoren) muss zur vollständigen PESTEL-Analyse (6 Faktoren) erweitert werden.')}
+      <p>Die PESTEL-Analyse untersucht das Makroumfeld (Umfeldanalyse) und umfasst 6 Dimensionen:</p>
+      <ul>
+        <li><strong>P</strong>olitisch: Staatsformen, Gesetzgebung, internationale Verknüpfungen</li>
+        <li><strong>E</strong>conomical/Ökonomisch: Kapitalmarkt, Gütermarkt, Arbeitsmarkt, Außenhandel</li>
+        <li><strong>S</strong>ozial/Sozio-kulturell: Kultur, Demografie, Konsumentenverhalten, Bildungsniveau</li>
+        <li><strong>T</strong>echnologisch: Innovationsrate, Netzinfrastruktur</li>
+        <li><strong>E</strong>nvironmental/Ökologisch: Umweltbewusstsein, Nachhaltigkeit</li>
+        <li><strong>L</strong>egal/Rechtlich: branchenspezifische, regionale und internationale Gesetzgebung</li>
+      </ul>
+      <p>Im Strategiekreislauf bildet PESTEL zusammen mit Five Forces die Grundlage für die externe Chancen-Risiken-Analyse (SWOT).</p>
+    `, mnemonic:`Eselsbrücke: <b>"Peter Erklärt Seiner Tochter Extrem Langsam"</b> = Political, Economical, Social, Technological, Environmental, Legal.`},
+
+    {id:'five-forces', title:'Five Forces (Porter)', body:`
+      <p>Branchenstrukturanalyse (Mikroumfeld) mit 5 Kräften:</p>
+      <ul>
+        <li><strong>Bedrohung durch neue Wettbewerber:</strong> abhängig von Markteintrittsbarrieren – ökonomisch (Betriebsgrößenvorteile, Kapitalbedarf), strategisch (Marktpreis, Kapazitäten), politisch (Lizenzen, Handelshemmnisse)</li>
+        <li><strong>Verhandlungsmacht der Lieferanten</strong> und <strong>Verhandlungsmacht der Abnehmer:</strong> abhängig von Marktform (Monopol/Oligopol/Polypol), Differenzierung, Wechselkosten, Vor-/Rückwärtsintegrationsdrohpotenzial</li>
+        <li><strong>Rivalität unter bestehenden Wettbewerbern:</strong> abhängig von Marktform, Marktlebenszyklus (Einführung→Wachstum→Reife→Degeneration), Angebot/Nachfrage-Gleichgewicht, Marktaustrittsbarrieren</li>
+        <li><strong>Bedrohung durch Ersatzprodukte (Substitute):</strong> Vergleich von Kosten-Nutzen-Verhältnis aus Kundensicht (z. B. Cloud statt CD-ROM, Smartphone statt Kamera)</li>
+      </ul>
+      <p>Alle 5 Kräfte werden gewichtet zusammengeführt → Go/No-Go-Entscheidung für einen Markteintritt.</p>
+    `, mnemonic:`Eselsbrücke: <b>"NeuLieAbRiSub"</b> – NEUeinsteiger, LIEferanten, ABnehmer, RIvalität, SUBstitute.`},
+
+    {id:'kernkompetenzanalyse', title:'Kernkompetenzanalyse', body:`
+      <p><strong>Kernkompetenzen sind:</strong> wertvoll, knapp, nicht imitierbar, nicht substituierbar.</p>
+      <p><strong>4-Phasen-Prozess:</strong> 1) Erfolge der Vergangenheit analysieren (quantitativ/qualitativ, Kundennutzen, Vergleich mit Konkurrenz) → 2) Ausbaufähigkeit überprüfen → 3) Gegencheck durch Negation → 4) Management der identifizierten Kernkompetenzen (5-Stufen-Matrix: Fähigkeitsentwicklung × Marktrelevanz).</p>
+    `, mnemonic:`Eselsbrücke: <b>"WKIS"</b> – Wertvoll, Knapp, Imitier-unmöglich, Substituier-unmöglich.`},
+
+    {id:'polaritaetenprofil', title:'Polaritätenprofil', body:`
+      <p>Ein Instrument zum grafischen Vergleich gewichteter Erfolgsfaktoren zwischen zwei oder mehr Vergleichsobjekten (z. B. eigenes Unternehmen vs. wichtigster Wettbewerber) auf einer bipolaren Skala (-3 bis +3). Erfolgsfaktoren (z. B. Image, Standort, Innovationen) werden gewichtet (Summe = 1,0) und je Objekt als Linie eingezeichnet, um Stärken/Schwächen visuell zu vergleichen.</p>
+    `, mnemonic:`Eselsbrücke: <b>"Polarität = zwei Pole vergleichen"</b> – eigene Firma vs. Konkurrent auf einer Skala.`},
+
+    {id:'swot', title:'SWOT-Analyse', body:`
+      <p>Ablauf: Relevanter Markt → externe Analyse (Chancen/Risiken, mit PESTEL &amp; Five Forces) + interne Analyse (Stärken/Schwächen, mit Polaritätenprofil &amp; Kernkompetenzanalyse) → SWOT-Matrix → strategische Handlungsempfehlungen.</p>
+      <table><tr><th></th><th>Chancen (O)</th><th>Risiken (T)</th></tr>
+      <tr><td><strong>Stärken (S)</strong></td><td><strong>SO:</strong> Ausbauen</td><td><strong>ST:</strong> Absichern</td></tr>
+      <tr><td><strong>Schwächen (W)</strong></td><td><strong>WO:</strong> Aufholen</td><td><strong>WT:</strong> Abbauen</td></tr></table>
+    `, mnemonic:`Eselsbrücke SWOT-Felder: <b>"Ausbauen, Absichern, Aufholen, Abbauen"</b> – SO/ST/WO/WT klingen fast wie eine Uhr im Uhrzeigersinn: oben-links stark+Chance, unten-rechts schwach+Risiko.`},
+  ]
+},
+{
+  id:'strategie-wachstum', title:'4.2 Wachstumsstrategien',
+  topics:[
+    {id:'ansoff-matrix', title:'Ansoff-Matrix (Produkt-Markt-Matrix)', body:`
+      <table><tr><th></th><th>Märkte: gegenwärtig</th><th>Märkte: neu</th></tr>
+      <tr><td><strong>Produkte: gegenwärtig</strong></td><td>Marktdurchdringung</td><td>Marktentwicklung</td></tr>
+      <tr><td><strong>Produkte: neu</strong></td><td>Produktentwicklung</td><td>Diversifikation</td></tr></table>
+      ${quote('Eigene Randnotiz: "→ am kritischsten" (bei Diversifikation) sowie "Neue Produkte kritischer als neue Märkte → somit auch schwieriger" und "Strategische Abfolge: Marktdurchdringung → Marktentwicklung/Produktentwicklung → Diversifikation".')}
+      <ul>
+        <li><strong>Marktdurchdringung:</strong> Verwendungsrate bei Bestandskunden erhöhen, Konkurrenzkunden abwerben, Nicht-Verwender erschließen</li>
+        <li><strong>Marktentwicklung:</strong> geografische Ausdehnung/Internationalisierung, funktionale Zusatzmärkte, neue Abnehmer</li>
+        <li><strong>Produktentwicklung:</strong> Preis-Leistungs-Verhältnis anpassen, Grund-/Zusatznutzen (nach Vershofen [Platzhalter: im Skript nur referenziert, nicht vollständig ausdefiniert]), neue Technologien</li>
+        <li><strong>Diversifikation</strong> (3 Arten, alle "kennen"!): <strong>horizontal</strong> (gleiche Wertschöpfungsstufe, z. B. Friseur eröffnet Nagelstudio), <strong>vertikal</strong> (vor-/nachgelagerte Stufe, z. B. IKEA), <strong>lateral</strong> (völlig neuer Markt + neues Produkt, z. B. TUI) ${note('Eigene Notiz: "Drei Ausformulierungen kennen!"')}</li>
+      </ul>
+    `, mnemonic:`Eselsbrücke Reihenfolge: <b>"Durchdringen, dann Entwickeln (Markt/Produkt), zuletzt Diversifizieren"</b> – vom Sichersten zum Riskantesten.`},
+
+    {id:'mueller-stewens', title:'Erweiterte Matrix nach Müller-Stewens', body:`
+      ${quote('Eigene Randnotiz: "Wird auch manchmal in der Klausur abgefragt" – gleichzeitig: "Begriffe nicht auswendig kennen, aber wissen was sie bedeuten" (Verständnis vor Auswendiglernen!).')}
+      <p>Erweitert die klassische 2x2-Ansoff-Matrix auf 3x3, indem auch der <strong>Rückzug/Abbau</strong> aus Märkten und Produkten berücksichtigt wird – zusätzlich zu den 4 klassischen Feldern:</p>
+      <ul>
+        <li><strong>Rückzug</strong> (Abbau Produkte + Abbau Märkte)</li>
+        <li><strong>Marktkonstante Produktverdichtung</strong> (Produktprogramm wird reduziert, Markt bleibt)</li>
+        <li><strong>Progressive Produktverdichtung</strong> (neue Märkte + reduziertes Produktprogramm)</li>
+        <li><strong>Produktkonstante Marktverdichtung</strong> ("Counterpart zur Marktentwicklung" – Märkte werden abgebaut)</li>
+        <li><strong>Progressive Marktverdichtung</strong> (Marktabbau + größeres Produktprogramm, z. B. Konzentration auf Kernkompetenzen)</li>
+      </ul>
+    `, mnemonic:`Eselsbrücke: <b>"Müller-Stewens denkt auch ans Aufhören"</b> – die Erweiterung ergänzt genau das, was Ansoff nicht abdeckt: den Rückzug.`},
+  ]
+},
+{
+  id:'strategie-segmentierung', title:'4.3 Segmentierung',
+  topics:[
+    {id:'segmentierung-grundlagen', title:'Marktsegmentierung – Grundlagen', body:`
+      <p><strong>Definition</strong> (Freter 2008): "Die Marktsegmentierung beinhaltet die Aufteilung des (heterogenen) Gesamtmarktes für ein Produkt in (homogene) Teilmärkte (Segmente) und die gezielte Bearbeitung eines Segmentes mit Hilfe segmentspezifischer Marketing-Programme."</p>
+      <p><strong>3 Grundformen</strong> je nach Präferenzstruktur: Nullsegmentierung (homogene Präferenzen, kein Bedarf), Segmentierung nach Gruppen (gebündelte Präferenzen), <strong>Atomistische Segmentierung / "Segment of One"</strong> (gestreute Präferenzen – jeder Kunde ist sein eigenes Segment). ${quote('Eigene Notiz: "Das fragt er gerne ab" – bei atomistischer Segmentierung.')}</p>
+      <p><strong>Anforderungen an Segmentierungskriterien</strong> (7, alle wichtig): Kaufverhaltensrelevanz, Aussagefähigkeit für Instrumenteneinsatz, Zugänglichkeit, Messbarkeit, zeitliche Stabilität, <strong>Wirtschaftlichkeit</strong> ("Segmentierung muss mehr bringen, als sie kostet"), Trennschärfe. ${note('Eigene Notiz: "besonders wichtig! / essentiell für die Klausurvorbereitung"')}</p>
+    `, mnemonic:`Eselsbrücke Anforderungen: <b>"Kauf, Aussage, Zugang, Messen, Zeit, Wirtschaft, Trennung"</b> – 7 Buchstaben für 7 Kriterien.`},
+
+    {id:'segmentierungskriterien', title:'Segmentierungskriterien im Überblick', body:`
+      <p>6 Hauptkategorien: <strong>Demografisch</strong> (Alter, Familienlebenszyklus, Geschlecht), <strong>Soziologisch</strong> (soziale Schicht, Sozialisation), <strong>Psychografisch</strong> (Persönlichkeit, Motive, Einstellungen), <strong>Kaufverhaltensbezogen</strong> (Preisverhalten, Mediennutzung), <strong>Physiologisch</strong> (Körperliche Beschaffenheit), <strong>Zeitkriterien</strong> (Situation, Termin).</p>
+      <p><strong>Familien-Lebenszyklus</strong> (8-Phasen-Modell): Ledige I–III → Junges Paar → Volles Nest I–III → Paar ohne Kinder → Älteres Paar → Einzelne Elternteile → Leeres Nest.</p>
+      <p><strong>Geografisch:</strong> makro- (Bundesland bis Gemeinde) vs. mikro-geografisch (Bezirk bis Einzelperson); Nielsen-Gebiete für Marktforschung.</p>
+    `, mnemonic:`Eselsbrücke 6 Kriterien: <b>"De-So-Psy-Kauf-Phy-Zeit"</b>.`},
+
+    {id:'sinus-milieus', title:'Sinus-Milieus', body:`
+      ${quote('Eigene Randnotiz zur 2018er-Version: "Nicht auswendig lernen"')}
+      <p>Psychografisches Segmentierungsmodell: kombiniert <strong>soziale Lage</strong> (Ober-/Mittel-/Unterschicht) mit <strong>Grundorientierung</strong> (Tradition, Modernisierung, Neuorientierung). Version 2021, 10 Milieus in 4 Gruppen:</p>
+      <ul>
+        <li><strong>Leitmilieus:</strong> Konservativ-Gehobenes Milieu, Postmaterielles Milieu, Milieu der Performer</li>
+        <li><strong>Zukunftsmilieus:</strong> Expeditives Milieu, Neo-Ökologisches Milieu</li>
+        <li><strong>Moderner Mainstream:</strong> Adaptiv-Pragmatische Mitte, Konsum-Hedonistisches Milieu, Prekäres Milieu</li>
+        <li><strong>Traditioneller Mainstream:</strong> Nostalgisch-Bürgerliches Milieu, Traditionelles Milieu</li>
+      </ul>
+      <p>Anwendungen: Micromarketing (bis auf Hausebene), Einteilung in "drei digitale Welten" (Digital-Immigrants/Natives/Outsider). ${quote('Eigene Randnotiz zu digitalen Sinus-Personas: "Persona und Beschreibung des Begriffes wichtig für die Klausur"')}</p>
+    `, mnemonic:`Eselsbrücke: <b>"Lage × Orientierung = Milieu"</b> – zwei Achsen ergeben die 10 Gruppen.`},
+
+    {id:'buyer-persona', title:'Buyer-Persona', body:`
+      <p>Datenbasierte, idealtypische Repräsentation eines Zielkunden. 4 Dimensionskategorien (Klein 2021):</p>
+      <ul>
+        <li><strong>Hintergrundinformationen:</strong> Ausbildung, Berufserfahrung, tägliche Herausforderungen, Ambitionen</li>
+        <li><strong>Psychografie:</strong> Beruf, Informationsquellen/Medienkonsum, Kaufdauer</li>
+        <li><strong>Motivation:</strong> Passung zum Unternehmen, Mehrwert, Kauf-/Abbruchgründe, Position in der Customer Journey</li>
+        <li><strong>Demografie:</strong> Geschlecht, Alter, Einkommen, Region, Familie</li>
+      </ul>
+      <p>Praxisbeispiel Zalando: "Z-Types" nach Fashion Lifestage (Settled/Formative) × Social Mindset (Blending in/Standing out) – z. B. "Street Snobs", "Happy Casuals".</p>
+    `, mnemonic:`Eselsbrücke 4 Dimensionen: <b>"Hintergrund, Psycho, Motiv, Demo"</b>.`},
+
+    {id:'kotler-strategien', title:'Segmentierungsstrategien nach Kotler', body:`
+      ${quote('Eigene Randnotiz: "Begriffe kennen" (zur historischen Entwicklung: undifferenziert → differenziert → segment- → nischen- → kundenindividuell).')}
+      <p>2x2-Matrix: Abdeckung des Marktes (vollständig/teilweise) × Differenzierung des Marketingprogramms (undifferenziert/differenziert):</p>
+      <ul>
+        <li><strong>Undifferenziertes Marketing</strong> (vollständig + undifferenziert): ein Angebot für den Gesamtmarkt, z. B. Hard-Discounter</li>
+        <li><strong>Konzentriert-undifferenziertes Marketing</strong> (teilweise + undifferenziert): grobe Unterscheidung (z. B. Geschlecht), z. B. DMAX</li>
+        <li><strong>Differenziertes Marketing</strong> (vollständig + differenziert): feine Unterscheidung nach allen Kriterien, z. B. Colgate-Zahncreme-Linien</li>
+        <li><strong>Selektiv-differenziertes Marketing</strong> (teilweise + differenziert): zweistufige Segmentierung, z. B. engelbert strauss, Zalando (früher: Fokus auf Frauen)</li>
+      </ul>
+    `, mnemonic:`Eselsbrücke: <b>"Voll/Teil × Un/Differenziert = 4 Kotler-Typen"</b>.`},
+
+    {id:'portfolio-analyse', title:'Portfolio-Analyse (Segmentbewertung)', body:`
+      ${quote('Eigene Randnotiz: "Klausur: Beschriftung des Portfolios / Beschreibung des Segments und Strategie, wie das Segment bearbeitet wird"')}
+      <p>Marktattraktivitäts-Wettbewerbsstärken-Portfolio: Y-Achse = <strong>Attraktivität der Segmente</strong> (Segmentgröße/-wachstum, Marktqualität inkl. PESTEL &amp; 4Ps); X-Achse = <strong>Relative Wettbewerbsvorteile/Marktposition</strong> (Marktanteil, Finanzkraft, Marketing-Potenzial, F&amp;E-Potenzial). Segmente werden als Kreise eingetragen; oben-rechts (hohe Attraktivität + hohe Wettbewerbsvorteile) = priorisiert bearbeiten.</p>
+      <p>Teil eines 6-stufigen Auswahlprozesses: Bewertungskriterien festlegen → gewichten → Grobselektion → Feinselektion → Anzahl Segmente bestimmen → Kontrolle. ${quote('Eigene Notiz: "Wichtig bei Entscheidungssituationen"; "Effizienter mit Grob- und Feinselektion, anstatt nur einer Selektion"')}</p>
+    `, mnemonic:`Eselsbrücke: <b>"Attraktiv × Stark = Investieren"</b> – wie bei der klassischen BCG-Matrix.`},
+  ]
+},
+{
+  id:'strategie-praeferenz', title:'4.4 Präferenzstrategien',
+  topics:[
+    {id:'praeferenzstrategien-matrix', title:'Präferenzstrategien – Übersicht', body:`
+      <p><strong>Definition Präferenzen</strong> (Helm/Steiner 2008): eindimensionale Indikatoren für die subjektive Vorziehenswürdigkeit einer Alternative gegenüber einer anderen zu einem bestimmten Zeitpunkt.</p>
+      <p>Präferenzstrategien orientieren sich an Kundenvorlieben (abnehmerorientierte Strategien). Matrix Preis × Leistung (je niedrig/mittel/hoch):</p>
+      <ul>
+        <li>niedrig/niedrig → <strong>Discounting</strong> (eindimensionale Präferenzstrategie)</li>
+        <li>mittel/mittel → <strong>Hybride Präferenzstrategie</strong></li>
+        <li>hoch/hoch → <strong>Wert-Strategie</strong> (mehrdimensionale Präferenzstrategie)</li>
+      </ul>
+      <p>Typische Eigenschaftsarten von Produkten: Such-/Erfahrungs-/Vertrauenseigenschaften; extrinsisch (Marke, Preis als Indikator) vs. intrinsisch (physisch-funktional); Schwellen-, Trade-off- und Added-value-Eigenschaften; objektive Characteristics vs. subjektive Benefits/Imagery.</p>
+    `, mnemonic:`Eselsbrücke: <b>"Niedrig-Niedrig = billig, Hoch-Hoch = wertig"</b> – die Diagonale der Preis-Leistungs-Matrix.`},
+
+    {id:'discounting', title:'Discounting', body:`
+      <p><strong>Definition:</strong> "Discounting beschreibt einen preispolitisch verfeinerten Stil der Unternehmensführung." Basiert auf eindimensionalem Preiswettbewerb.</p>
+      <p>Modell: Kunde–Unternehmen–Konkurrenz-Dreieck über Preis-Leistung (P/L), erzeugt durch <strong>Preisführerschaft</strong> (dauerhaft niedrige Preise, Preisaggressivität, Preisehrlichkeit → subjektives Preiswissen: Preiswahrnehmung/-lernen/-vertrauen) und <strong>Leistungsvereinfachung</strong> (Preis + Aufwand = Wert).</p>
+      <p><strong>Lean Consumption</strong> (kundenseitig): Konzentration auf das Wesentliche, Kundenintegration, Reduktion des Kundenrisikos – das Produkt wird auf Kern/Basis/erwartetes Produkt reduziert.</p>
+      ${quote('Eigene Randnotiz "besonders wichtig" direkt über der 4Ps-Tabelle des Discounting-Marketingmix:')}
+      <table><tr><th>Produkt</th><th>Preis</th><th>Distribution</th><th>Kommunikation</th></tr>
+      <tr><td>rudimentäre Kernleistung, begrenztes Sortiment</td><td>dauerhaft niedrig, keine Rabatte</td><td>kaum Zusatzservice, wenige Kanäle</td><td>Preiswerbung, wenige günstige Medien</td></tr></table>
+      <p><strong>Zusammenfassung:</strong> Ziel = Umsatz/Marktanteil vor Gewinn, Zielgruppe = Preis-Käufer, Schnell-Strategie, dominanter Bereich = Produktion. Vorteil: Ertragschancen bei kostenoptimaler Fertigung. Nachteil: hohes Existenzrisiko, keine echten Präferenzen.</p>
+    `, mnemonic:`Eselsbrücke: <b>"Discount = weniger drin, weniger dran, weniger dran verdient (pro Stück), aber mehr Menge"</b>.`},
+
+    {id:'wert-strategie', title:'Wert-Strategie', body:`
+      <p>Gegenpol zu Discounting: hohe Leistung + hoher Preis. Zwei strategische Stoßrichtungen: <strong>Anpassung</strong> (an bestehende Konsumgewohnheiten, z. B. Convenience-Food) vs. <strong>Änderung</strong> (Konsumverhalten aktiv verändern, z. B. Apple gewöhnt Nutzer an neue Bedienkonzepte).</p>
+      <p>4P-Ausgestaltung: Produkt (herausragende Qualität, starker emotionaler/symbolischer Nutzen), Preis (dauerhaft hoch, Preisdisziplin, kaum Rabatte), Distribution (hohe Exklusivität/Selektivität), Kommunikation (nicht-preisliche Aspekte, Kontinuität, Below-the-line).</p>
+      <p><strong>Zusammenfassung:</strong> Ziel = Gewinn vor Umsatz, Zielgruppe = Marken-Käufer, Langsam-Strategie, dominanter Bereich = Marketing. Vorteil: eigenständige Marktposition, hohe Ertragschancen. Nachteil: hoher Mitteleinsatz, relativ hohes Marktrisiko.</p>
+    `, mnemonic:`Eselsbrücke: <b>"Wert-Strategie = Wenig verkaufen, aber Wertvoll verkaufen"</b>.`},
+  ]
+},
+{
+  id:'strategie-marke', title:'4.5 Markenmanagement',
+  topics:[
+    {id:'markenidentitaet-image', title:'Markenidentität vs. Markenimage', body:`
+      ${quote('Eigene Randnotiz: "Das Schaubild mag er sehr – kommt wahrscheinlich dran. :)" (zum Identität/Image-Kopfmodell) und ganz zentral: „Frage Definitionen in der Klausur“ (bei der Definitionsfolie).')}
+      <p><strong>Markenidentität</strong> (Selbstbild, intern): "Die Ganzheit derjenigen raum-zeitlich gleichartigen Merkmale der Marke, die aus Sicht der internen Zielgruppe in nachhaltiger Weise den Charakter der Marke prägen." Komponenten: Markenwerte, Markenpersönlichkeit, Markenvision, Art der Markenleistung, (Kern-)Kompetenzen, Markenherkunft.</p>
+      <p><strong>Markenimage</strong> (Fremdbild, extern): "Ein in der Psyche relevanter externer Zielgruppen fest verankertes, verdichtetes, wertendes Vorstellungsbild von einer Marke." Aufbau (4-stufig): Markenbekanntheit (Recall/Recognition) → Markeneigenschaften → Grundnutzen → Zusatznutzen (sozialer Geltungsnutzen). ${quote('"Heute wichtiger denn je" – bezogen auf den Zusatznutzen.')}</p>
+      <p><strong>Marke</strong> (Nutzenbündel-Definition): ein Nutzenbündel mit Merkmalen, die es gegenüber anderen, dieselben Basisbedürfnisse erfüllenden Nutzenbündeln aus Zielgruppensicht nachhaltig differenzieren. Verbindung Identität↔Image: über Markennutzenversprechen/-erwartungen und Markenverhalten/-erlebnis in der "Marke-Kunden-Beziehung". ${quote('"realistische Versprechen!" – Markenversprechen müssen realistisch sein.')}</p>
+      <p><strong>Kernkompetenzen der Marke</strong> (Klausur-Merkliste): wertvoll, knapp, nicht so schnell imitierbar, längerfristig wirksam.</p>
+    `, mnemonic:`Eselsbrücke: <b>"Identität = Ich-Bild (innen), Image = Ihr-Bild (außen)"</b>.`},
+
+    {id:'aaker-persoenlichkeit', title:'Markenpersönlichkeit nach Aaker', body:`
+      ${quote('Eigene Randnotizen (an zwei Stellen): "Aaker nicht in der Klausur" (bei den 5 Dimensionen) und "Noch nie abgefragt" (beim Entstehungsmodell) – dieses Thema kann mit niedriger Priorität gelernt werden.')}
+      <p>5 Persönlichkeitsdimensionen: Aufrichtigkeit (HiPP), Erregung/Spannung (Porsche), Kompetenz (Deutsche Bank), Kultiviertheit (Jaeger-LeCoultre), Robustheit (Jack Wolfskin).</p>
+    `, mnemonic:`Da dieses Thema selbst als weniger wichtig eingestuft wurde: nur grob merken als <b>"AEKKR"</b> falls überhaupt Zeit bleibt.`},
+
+    {id:'markenwert-interbrand', title:'Markenwert &amp; Interbrand-Ansatz', body:`
+      ${quote('Eigene Randnotiz: "Markenwert und -positionierung besonders wichtig" sowie "Interbrand ist der wichtigste Ansatz" und explizit: "Klausur: Drei Dimensionen kurz beschreiben".')}
+      <p><strong>Determinanten des Markenwerts</strong> (verhaltenswissenschaftlich): Bekanntheit der Marke, wahrgenommene Qualität (Image), Assoziationen, Markentreue, weitere Markenvorzüge (Patente, Markenrechte). Der Markenwert spiegelt sich in den Köpfen der Konsumenten (Gedächtnisstrukturen: Bekanntheit + Image).</p>
+      <p><strong>Interbrand-Ansatz – 3 Dimensionen</strong> (unbedingt kurz beschreiben können):</p>
+      <ul>
+        <li><strong>Financial Analysis:</strong> misst die finanzielle Gesamtrendite/den wirtschaftlichen Gewinn der Marke (Economic Profit = Nach-Steuer-Betriebsgewinn − Kapitalkosten). ${quote('"Finanzierungsstruktur verändert nicht den Markenwert" / "Welcher Finanzimpact entsteht durch die Marke?"')}</li>
+        <li><strong>Role of Brand:</strong> Anteil der Kaufentscheidung, der der Marke zuzurechnen ist (Role of Brand Index/RBI in %). ${quote('"Kaufentscheidung / Markt"')}</li>
+        <li><strong>Brand Strength:</strong> Fähigkeit, Loyalität und nachhaltige Nachfrage/Gewinn zu erzeugen, bewertet über 10 Faktoren relativ zur Branche.</li>
+      </ul>
+      ${quote('Zum Gesamtmodell (Finanzanalyse+RBI+BSS → Markenwert): "Wichtig, hat er aber noch nie abgefragt in der Klausur" – inhaltlich wichtig, aber bisher nicht Teil der Klausur. Zusatz: "Schwache Marken werden stärker abdiskontiert als starke Marken."')}
+    `, mnemonic:`Eselsbrücke Interbrand: <b>"Geld, Rolle, Stärke"</b> = Financial Analysis, Role of Brand, Brand Strength.`},
+  ]
+},
+{
+  id:'strategie-positionierung', title:'4.6 Positionierung',
+  topics:[
+    {id:'positionierung', title:'Positionierung', body:`
+      <p><strong>Definitionen</strong> (mögliche Klausur-Definitionsfrage, analog zu Markenidentität):</p>
+      <ul>
+        <li>Kroeber-Riel/Esch (2011): "Alle Maßnahmen, die darauf abzielen, das Angebot so in die subjektive Wahrnehmung der Abnehmer einzufügen, dass es sich von konkurrierenden Angeboten abhebt und diesen vorgezogen wird."</li>
+        <li>Tromsdorff (2007): Kunde kauft, wenn das Merkmalsbündel einen positiven Nettonutzen verspricht und gegenüber Konkurrenzprodukten im Consideration-Set überlegen erscheint.</li>
+        <li>Ries/Trout (2001): "Positioning is not what you do to a product. Positioning is what you do to the mind of the prospect."</li>
+      </ul>
+      <p><strong>Anlässe:</strong> Erstpositionierung (Produktinnovation/Gründung), Transfer einer bestehenden Marke, Umpositionierung (Relaunch), Positionierungsverstärkung (bei Konkurrenzdruck).</p>
+      <p><strong>Strategie-Alternativen:</strong> Marktausschöpfungsstrategien (Positionierung ins Zentrum der Zielgruppen-Idealvorstellung), Differenzierungsstrategien ("wegpositionieren"), Positioning ("herauspositionieren", Outside-in/Inside-out) mit den Prinzipien <strong>USP</strong> (Unique Selling Proposition), <strong>KISS</strong> (Keep it simple and stupid), <strong>FIRST</strong> (als Erster auftreten &amp; durchsetzen), <strong>VOICE</strong> (hoher Werbedruck).</p>
+      <p>Positionierung steht im "Strategiekreislauf" im Zentrum, verbunden mit Wachstums-, Sequenz-, Timing-, Segmentierungs-, Präferenz- und Regionenstrategien.</p>
+    `, mnemonic:`Eselsbrücke: <b>"USP-KISS-FIRST-VOICE"</b> – Einzigartig sein, einfach bleiben, zuerst kommen, laut sein.`},
+  ]
+},
+];
+
+/* Alle Begriffe für Aufgabe 2 (Flashcards) */
+const FLASHCARDS = [
+  {term:'Marketing', def:'Marktorientierte Unternehmensführung – duales Führungskonzept (Unternehmensfunktion + Leitbild des Managements). "Aufgabe ist es, Kunden aufzubauen, keine Produkte" (Levitt).'},
+  {term:'Customer-Relationship-Management (CRM)', def:'Eng gefasst: nur technische/IT-Komponenten. Weit gefasst (Parvatiyar/Sheth): umfassende Strategie zur Gewinnung, Bindung und Partnerschaft mit selektiven Kunden zur Wertschöpfung für beide Seiten.'},
+  {term:'Strategie', def:'Legt den Handlungsrahmen/die Route fest ("Wie kommen wir dahin?"); mittel-/langfristig, schwer korrigierbar, Effektivitätskriterium ("die richtigen Dinge tun").'},
+  {term:'Deckungsbeitrag', def:'DB = X·P − K (Menge × Preis minus Kosten). Marktökonomisches Marketingziel.'},
+  {term:'Operatives Marketing (7 Ps)', def:'Product, Price, Place, Promotion, Personnel, Physical Evidence, Process – der Marketing-Mix, angepasst auf Teilmärkte/Kundengruppen.'},
+  {term:'Dienstleistung (Definition)', def:'Selbständige, marktfähige Leistung mit Potenzialorientierung (Leistungsfähigkeit), Prozessorientierung (Integration externer Faktoren) und Ergebnisorientierung (nutzenstiftende Wirkung).'},
+  {term:'Uno-actu-Prinzip', def:'Macht die Bedeutung von geeignetem Personal während der Leistungserbringung deutlich, da Produktion und "Verbrauch" der Dienstleistung eng zusammenfallen. [Im Skript keine vollständige eigene Definition enthalten.]'},
+  {term:'Internes Marketing', def:'Marketing-Richtung vom Unternehmen zu den eigenen Mitarbeitern – insbesondere personalpolitische Instrumente.'},
+  {term:'Externes Marketing', def:'Marketing-Richtung vom Unternehmen zu den Kunden – der klassische Marketing-Mix (7 Ps).'},
+  {term:'Interaktives Marketing', def:'Marketing-Richtung zwischen Mitarbeiter und Kunde bei der Leistungserbringung. Wird laut eigener Einschätzung nicht in der Klausur abgefragt.'},
+  {term:'Involvement', def:'Zielgerichtete Form der Aktivierung zur Suche, Aufnahme, Verarbeitung und Speicherung von Informationen – "Grad der Ich-Beteiligung". 4 Arten: langfristig, situativ, kognitiv, affektiv.'},
+  {term:'Emotion', def:'Subjektiv wahrgenommener und interpretierter innerer Erregungszustand. 3 Dimensionen: Stärke, Richtung, Qualität.'},
+  {term:'Motiv', def:'Wahrgenommener Mangelzustand inkl. Veranlassung zur Mangelbeseitigung. Vereinfacht: Emotion + kognitive Handlungsorientierung.'},
+  {term:'Einstellung', def:'Bereitschaft zur positiven/negativen Bewertung eines Einstellungsobjektes; subjektiv wahrgenommene Eignung zur Bedürfnisbefriedigung (Kroeber-Riel).'},
+  {term:'E-V-Hypothese', def:'Die Einstellung bestimmt das Verhalten! Höchste Klausurrelevanz im gesamten Skript 1.'},
+  {term:'Kognitive Dissonanz', def:'Informationskonflikt durch inkonsistente Informationen über denselben Sachverhalt, v.a. als Nachkaufdissonanz. Reduktion über selektive Wahrnehmung, Informationsveränderung, Verdrängung.'},
+  {term:'Sensorischer Informationsspeicher (SIS)', def:'Ultrakurzzeitspeicher: sehr große Kapazität, aber nur bis zu 1 Sekunde Speicherdauer.'},
+  {term:'Langzeitspeicher (LZS) / Interferenztheorie', def:'Gespeicherte Informationen werden nie gelöscht – "Vergessen" ist nur mangelnder Zugriff durch Überlagerung (Interferenz).'},
+  {term:'Consumer Neuroscience', def:'Interdisziplinäres Wissenschaftsgebiet, das mit neurowissenschaftlichen Methoden marketing-relevantes Konsumentenverhalten ergründet.'},
+  {term:'Limbisches System', def:'Hirnstruktur oberhalb des Kleinhirns, beteiligt an Emotionen, Motivation, Triebsteuerung (Flucht, Fressen, Kampf, Sexualverhalten).'},
+  {term:'Soziale Gruppe', def:'Personen mit dauerhaften wechselseitigen Interaktionen, Zusammengehörigkeitsgefühl, gemeinsamen Zielen, engem Beziehungs-/Rollengefüge.'},
+  {term:'Bezugsgruppe', def:'Alle Gruppen, nach denen ein Individuum sein Verhalten ausrichtet bzw. die Normen liefern – Konformitätsdruck über komparative und normative Funktionen.'},
+  {term:'Extensive Kaufentscheidung', def:'Hoher Info-Bedarf, aufwendige Verarbeitung, lange Dauer – z.B. bei Erstkauf ohne bestehendes Entscheidungsmuster.'},
+  {term:'Habitualisierte Kaufentscheidung', def:'Geringer Info-Bedarf, schnelle risikoarme Käufe, hohe Marken-/Produkttreue.'},
+  {term:'Relevanter Markt', def:'Kombination aus sachlich, räumlich und zeitlich abgegrenztem Markt, in dem ein Unternehmen tätig ist.'},
+  {term:'PESTEL-Analyse', def:'Political, Economical, Social, Technological, Environmental, Legal – Analyse des Makroumfelds/der Umweltfaktoren.'},
+  {term:'Five Forces', def:'Porters Branchenstrukturanalyse: Bedrohung durch neue Wettbewerber, Verhandlungsmacht Lieferanten/Abnehmer, Rivalität, Bedrohung durch Substitute.'},
+  {term:'Kernkompetenzen', def:'Fähigkeiten, die wertvoll, knapp, nicht imitierbar und nicht substituierbar sind.'},
+  {term:'SWOT-Analyse', def:'Strengths, Weaknesses, Opportunities, Threats. Strategiefelder: SO (Ausbauen), ST (Absichern), WO (Aufholen), WT (Abbauen).'},
+  {term:'Ansoff-Matrix', def:'Produkt-Markt-Matrix mit Marktdurchdringung, Marktentwicklung, Produktentwicklung, Diversifikation (horizontal/vertikal/lateral) – Diversifikation gilt als am kritischsten.'},
+  {term:'Marktsegmentierung', def:'Aufteilung eines heterogenen Gesamtmarktes in homogene Teilmärkte (Segmente) zur gezielten Bearbeitung mit segmentspezifischen Marketing-Programmen (Freter 2008).'},
+  {term:'Atomistische Segmentierung ("Segment of One")', def:'Grundform der Marktsegmentierung mit gestreuten Präferenzen – jeder Kunde bildet sein eigenes Segment.'},
+  {term:'Sinus-Milieus', def:'Psychografisches Segmentierungsmodell: kombiniert soziale Lage mit Grundorientierung (Tradition/Modernisierung/Neuorientierung) zu 10 Milieus.'},
+  {term:'Buyer-Persona', def:'Datenbasierte, idealtypische Repräsentation eines Zielkunden anhand Hintergrund, Psychografie, Motivation, Demografie.'},
+  {term:'Undifferenziertes Marketing (Kotler)', def:'Vollständige Marktabdeckung mit einem einzigen, undifferenzierten Marketingprogramm für alle Kunden.'},
+  {term:'Differenziertes Marketing (Kotler)', def:'Vollständige Marktabdeckung mit fein nach Kundengruppen differenziertem Marketingprogramm.'},
+  {term:'Portfolio-Analyse (Segmente)', def:'Bewertung von Marktsegmenten anhand Marktattraktivität × relativer Wettbewerbsvorteile, mündet in Bearbeitungspriorität.'},
+  {term:'Präferenzstrategie', def:'Abnehmerorientierte Strategie basierend auf subjektiver Vorziehenswürdigkeit; Matrix aus Preis × Leistung ergibt Discounting, Hybrid- oder Wert-Strategie.'},
+  {term:'Discounting', def:'Preispolitisch verfeinerter Stil der Unternehmensführung: dauerhaft niedrige Preise + Leistungsvereinfachung (Lean Consumption), Ziel Umsatz/Marktanteil vor Gewinn.'},
+  {term:'Wert-Strategie', def:'Mehrdimensionale Präferenzstrategie mit hoher Leistung und hohem Preis, Ziel Gewinn vor Umsatz, hohe Kundenbindung über Markenimage.'},
+  {term:'Markenidentität', def:'Ganzheit der raum-zeitlich gleichartigen Merkmale einer Marke aus interner Zielgruppensicht (Selbstbild).'},
+  {term:'Markenimage', def:'In der Psyche externer Zielgruppen verankertes, verdichtetes, wertendes Vorstellungsbild von einer Marke (Fremdbild).'},
+  {term:'Role of Brand Index (RBI)', def:'Quantifiziert den Anteil der Kaufentscheidung, der der Marke zuzurechnen ist (Interbrand-Modell).'},
+  {term:'Brand Strength', def:'Fähigkeit einer Marke, Loyalität und nachhaltige Nachfrage/Gewinn zu erzeugen, bewertet über 10 Faktoren (Interbrand-Modell).'},
+  {term:'Positionierung', def:'Alle Maßnahmen, die das Angebot so in die subjektive Wahrnehmung der Abnehmer einfügen, dass es sich von Konkurrenzangeboten abhebt und vorgezogen wird (Kroeber-Riel/Esch).'},
+  {term:'USP / KISS / FIRST / VOICE', def:'Positionierungsprinzipien: Unique Selling Proposition, Keep it simple and stupid, als Erster auftreten, hoher Werbedruck.'},
+];
+
+/* Aufgabe 3: Fallstudien-Szenarien */
+const SCENARIOS = [
+  {id:'sc1', title:'Szenario 1: Ansoff-Matrix bei einem Sportartikelhersteller', prompt:`
+      Ein mittelständischer Sportartikelhersteller verkauft aktuell ausschließlich Laufschuhe in Deutschland. Die Geschäftsführung erwägt vier mögliche Wachstumsrichtungen. Ordne jede der folgenden Maßnahmen einem Feld der Ansoff-Matrix zu und begründe kurz, warum diese Maßnahme dort einzuordnen ist und wie riskant sie im Vergleich zu den anderen ist: (a) Rabattaktionen für Bestandskunden, (b) Verkaufsstart in Österreich und der Schweiz, (c) Einführung einer neuen Fitness-Tracker-Produktlinie, (d) Eröffnung einer Kette von Fitnessstudios unter neuer Marke.`,
+   solution:`
+      <p><strong>(a) Rabattaktionen für Bestandskunden</strong> → <strong>Marktdurchdringung</strong> (gegenwärtiges Produkt, gegenwärtiger Markt): Erhöhung der Verwendungsrate bei bestehenden Kunden. Geringstes Risiko, da weder neues Produkt noch neuer Markt.</p>
+      <p><strong>(b) Verkaufsstart in Österreich/Schweiz</strong> → <strong>Marktentwicklung</strong> (gegenwärtiges Produkt, neuer Markt): geografische Ausdehnung/Internationalisierung.</p>
+      <p><strong>(c) Fitness-Tracker-Produktlinie</strong> → <strong>Produktentwicklung</strong> (neues Produkt, gegenwärtiger Markt): neue Technologie für die bestehende Zielgruppe.</p>
+      <p><strong>(d) Fitnessstudio-Kette unter neuer Marke</strong> → <strong>Diversifikation</strong> (neues Produkt + neuer Markt), konkret eine <strong>laterale Diversifikation</strong> (völlig neuer Markt, völlig neues Produkt/Geschäftsmodell). Laut eigener Randnotiz gilt Diversifikation als "am kritischsten", da neue Produkte grundsätzlich schwieriger/riskanter sind als neue Märkte – hier kommen beide Risiken zusammen. Die selbst notierte strategische Abfolge würde empfehlen, zunächst (a)/(b), dann (c) und erst zuletzt (d) anzugehen.</p>
+  `},
+  {id:'sc2', title:'Szenario 2: SWOT-Analyse für eine Bio-Supermarktkette', prompt:`
+      Eine regionale Bio-Supermarktkette expandiert und möchte in neue Städte vordringen. Bekannte Fakten: hohe Markentreue der bestehenden Kunden und ausgeprägtes Nachhaltigkeits-Image (Stärke); begrenzte Filialdichte und höhere Preise als Discounter (Schwäche); wachsendes gesellschaftliches Ökologiebewusstsein laut PESTEL-Analyse (Chance); zunehmende Zahl an Bio-Angeboten bei klassischen Supermärkten und Discountern (Risiko). Erstelle eine SWOT-Matrix mit je einer passenden Strategie in den Feldern SO, ST, WO und WT.`,
+   solution:`
+      <table><tr><th></th><th>Chance: wachsendes Ökologiebewusstsein</th><th>Risiko: mehr Bio-Angebote bei Discountern</th></tr>
+      <tr><td><strong>Stärke: Markentreue + Image</strong></td><td><strong>SO (Ausbauen):</strong> Das starke Nachhaltigkeits-Image nutzen, um vom wachsenden Ökologiebewusstsein überproportional zu profitieren, z.B. durch Expansion in neue, ökologisch affine Stadtteile.</td><td><strong>ST (Absichern):</strong> Die hohe Markentreue durch Kundenbindungsprogramme und glaubwürdige Nachhaltigkeitskommunikation gegen die wachsende Konkurrenz verteidigen.</td></tr>
+      <tr><td><strong>Schwäche: geringe Filialdichte + höhere Preise</strong></td><td><strong>WO (Aufholen):</strong> Das wachsende Ökologiebewusstsein nutzen, um trotz höherer Preise gezielt neue Filialen zu eröffnen, da Kunden bereit sind, für Nachhaltigkeit mehr zu zahlen.</td><td><strong>WT (Abbauen):</strong> Da Discounter mit Bio-Produkten und niedrigeren Preisen in die eigene Nische vordringen, sollte die Kette ihre Schwächen (Preis, Filialdichte) durch Fokussierung auf ein noch klareres Differenzierungsmerkmal (z.B. Regionalität) abbauen, statt über den Preis zu konkurrieren.</td></tr></table>
+  `},
+  {id:'sc3', title:'Szenario 3: Markenidentität &amp; Positionierung eines neuen Kaffeeröster-Start-ups', prompt:`
+      Ein neu gegründetes Kaffeeröster-Start-up möchte sich im hart umkämpften Markt positionieren. Erläutere anhand des Modells "Markenidentität vs. Markenimage": Was müsste das Unternehmen intern festlegen (Identität), damit bei den Kunden ein bestimmtes Fremdbild (Image) entsteht? Schlage anschließend eine Positionierungsstrategie vor und begründe sie mit einem der vier Positionierungsprinzipien (USP, KISS, FIRST, VOICE).`,
+   solution:`
+      <p><strong>Markenidentität (intern festzulegen):</strong> Markenvision (z.B. "fairer, transparenter Kaffeegenuss für alle"), Markenwerte (Fairness, Transparenz, Regionalität der Röstung), Markenpersönlichkeit (bodenständig, ehrlich), Kernkompetenzen (eigene Rösterei, direkte Handelsbeziehungen zu Kaffeebauern), Markenherkunft (z.B. regionale Rösterei in Deutschland).</p>
+      <p><strong>Daraus resultierendes Markenimage (Fremdbild, extern):</strong> Kunden nehmen die Marke als transparent, fair und regional wahr (Markenbekanntheit + Markeneigenschaften), verbunden mit einem Zusatznutzen wie sozialem Geltungsnutzen ("ich unterstütze faire Röster"). Wichtig laut Skript: Das Markennutzenversprechen muss realistisch sein – sonst entsteht eine Lücke zwischen Identität und Image.</p>
+      <p><strong>Positionierungsvorschlag:</strong> Das Start-up positioniert sich über einen klaren <strong>USP</strong> ("einzige Rösterei der Region mit direkter Bauern-Partnerschaft und voller Preistransparenz") – dieses Alleinstellungsmerkmal grenzt es klar von Massenmarken ab (Differenzierungsstrategie, "wegpositionieren"). Alternativ ließe sich mit <strong>KISS</strong> argumentieren: eine einfache, leicht verständliche Botschaft ("Fairer Kaffee. Transparent geröstet.") erleichtert die Verankerung im Kopf der Zielgruppe.</p>
+  `},
+];
+
+/* =========================================================
+   STATE & PERSISTENCE
+   ========================================================= */
+const LS_PROGRESS = 'mm_progress_v1';
+const LS_TASK1 = 'mm_task1_v1';
+const LS_TASK2_OWN = 'mm_task2_own_v1';
+const LS_TASK3 = 'mm_task3_v1';
+const LS_OPEN_GROUPS = 'mm_open_groups_v1';
+const LS_RATING = 'mm_rating_v1';
+
+function loadJSON(key, fallback){
+  try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; }
+}
+function saveJSON(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+
+/* Eigene Einschätzung pro Thema: 4 Zustände, per Klick durchschaltbar.
+   Startwerte stammen aus meiner ersten groben Einschätzung beim Anlegen der Seite
+   und lassen sich jederzeit per Klick auf den Button überschreiben. */
+const RATING_LEVELS = ['unset','relevant','eventuell','nicht'];
+const RATING_META = {
+  unset:{dot:'○', cls:'r-unset', label:'Nicht bewertet'},
+  relevant:{dot:'●', cls:'r-relevant', label:'Klausurrelevant'},
+  eventuell:{dot:'●', cls:'r-eventuell', label:'Eventuell relevant'},
+  nicht:{dot:'●', cls:'r-nicht', label:'Nicht klausurrelevant'},
+};
+const RATING_SEED = {
+  'dienstleistungsmerkmale':'relevant','uno-actu':'eventuell','internes-externes-interaktives':'relevant',
+  'involvement':'relevant','emotion':'relevant','einstellung-ev':'relevant','pestel':'relevant',
+  'ansoff-matrix':'relevant','mueller-stewens':'eventuell','segmentierung-grundlagen':'relevant',
+  'sinus-milieus':'nicht','kotler-strategien':'relevant','portfolio-analyse':'relevant','discounting':'relevant',
+  'markenidentitaet-image':'relevant','aaker-persoenlichkeit':'nicht','markenwert-interbrand':'relevant',
+};
+let ratings = loadJSON(LS_RATING, null);
+if(ratings === null){ ratings = Object.assign({}, RATING_SEED); saveJSON(LS_RATING, ratings); }
+
+function getRating(id){ return ratings[id] || 'unset'; }
+function cycleRating(id){
+  const idx = RATING_LEVELS.indexOf(getRating(id));
+  const next = RATING_LEVELS[(idx+1) % RATING_LEVELS.length];
+  ratings[id] = next;
+  saveJSON(LS_RATING, ratings);
+  return next;
+}
+function ratingDotHTML(id){
+  const m = RATING_META[getRating(id)];
+  return `<span class="rating-dot ${m.cls}">${m.dot}</span>`;
+}
+
+let progress = loadJSON(LS_PROGRESS, {});
+let openGroups = loadJSON(LS_OPEN_GROUPS, {});
+let currentTopicId = null;
+let currentView = null; // 'topic' | 'task1' | 'task2' | 'task3' | 'start'
+
+/* =========================================================
+   RENDER: SIDEBAR
+   ========================================================= */
+function totalTopics(){ return SECTIONS.reduce((a,s)=>a+s.topics.length,0); }
+function learnedCount(){ return Object.values(progress).filter(Boolean).length; }
+
+function renderOverallProgress(){
+  const total = totalTopics(); const learned = learnedCount();
+  const pct = total ? Math.round(learned/total*100) : 0;
+  document.getElementById('overallFill').style.width = pct+'%';
+  document.getElementById('overallLabel').textContent = `${learned} / ${total} Themen gelernt (${pct}%)`;
+}
+
+function renderNav(){
+  const nav = document.getElementById('navContainer');
+  nav.innerHTML = '';
+  SECTIONS.forEach(sec=>{
+    const group = document.createElement('div');
+    group.className = 'nav-group';
+    const isOpen = !!openGroups[sec.id];
+    const learnedInSec = sec.topics.filter(t=>progress[t.id]).length;
+    group.innerHTML = `
+      <button class="nav-group-btn ${isOpen?'open':''}" data-group="${sec.id}">
+        <span>${sec.title}</span>
+        <span style="display:flex;align-items:center;gap:6px;">
+          <span style="font-size:.7rem;color:var(--text-muted);font-weight:400;">${learnedInSec}/${sec.topics.length}</span>
+          <span class="chev">▶</span>
+        </span>
+      </button>
+      <div class="nav-topics ${isOpen?'open':''}" data-topics="${sec.id}"></div>
+    `;
+    nav.appendChild(group);
+    const topicsWrap = group.querySelector(`[data-topics="${sec.id}"]`);
+    sec.topics.forEach(t=>{
+      const el = document.createElement('div');
+      el.className = 'nav-topic' + (currentTopicId===t.id ? ' active':'');
+      el.dataset.topic = t.id;
+      const rm = RATING_META[getRating(t.id)];
+      el.innerHTML = `<input type="checkbox" ${progress[t.id]?'checked':''} data-check="${t.id}"><span class="tlabel">${t.title}</span><button class="nav-rating" data-rate="${t.id}" title="Eigene Einschätzung: ${rm.label} (klicken zum Ändern)"><span class="rating-dot ${rm.cls}">${rm.dot}</span></button>`;
+      topicsWrap.appendChild(el);
+    });
+  });
+  nav.querySelectorAll('.nav-group-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = btn.dataset.group;
+      openGroups[id] = !openGroups[id];
+      saveJSON(LS_OPEN_GROUPS, openGroups);
+      renderNav();
+    });
+  });
+  nav.querySelectorAll('.nav-topic').forEach(el=>{
+    el.addEventListener('click', (e)=>{
+      if(e.target.matches('input[type=checkbox]')) return;
+      showTopic(el.dataset.topic);
+      closeSidebarMobile();
+    });
+  });
+  nav.querySelectorAll('input[data-check]').forEach(cb=>{
+    cb.addEventListener('click', (e)=> e.stopPropagation());
+    cb.addEventListener('change', (e)=>{
+      progress[cb.dataset.check] = cb.checked;
+      saveJSON(LS_PROGRESS, progress);
+      renderOverallProgress();
+      renderNav();
+      if(currentView==='topic' && currentTopicId===cb.dataset.check) renderTopicLearnedToggle();
+      if(currentView==='start') renderStart();
+    });
+  });
+  nav.querySelectorAll('button[data-rate]').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      cycleRating(btn.dataset.rate);
+      renderNav();
+      if(currentView==='topic' && currentTopicId===btn.dataset.rate) renderRatingButton();
+    });
+  });
+  renderTaskNav();
+}
+
+function renderTaskNav(){
+  const wrap = document.getElementById('navTasks');
+  const tasks = [
+    {id:'start', label:'🏠 Start & Fortschritt'},
+    {id:'task1', label:'✍️ Aufgabe 1: Transfer Instagram'},
+    {id:'task2', label:'🔤 Aufgabe 2: Begriffe (Karteikarten)'},
+    {id:'task3', label:'📋 Aufgabe 3: Fallstudien'},
+  ];
+  wrap.innerHTML = tasks.map(t=>`<div class="nav-task ${currentView===t.id?'active':''}" data-view="${t.id}">${t.label}</div>`).join('');
+  wrap.querySelectorAll('.nav-task').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const v = el.dataset.view;
+      if(v==='start') renderStart();
+      else if(v==='task1') renderTask1();
+      else if(v==='task2') renderTask2();
+      else if(v==='task3') renderTask3();
+      closeSidebarMobile();
+    });
+  });
+}
+
+/* =========================================================
+   RENDER: MAIN VIEWS
+   ========================================================= */
+function findTopic(id){
+  for(const sec of SECTIONS){ const t = sec.topics.find(x=>x.id===id); if(t) return {topic:t, section:sec}; }
+  return null;
+}
+
+function renderTopicLearnedToggle(){
+  const cb = document.getElementById('learnedCb');
+  if(cb) cb.checked = !!progress[currentTopicId];
+}
+
+function renderRatingButton(){
+  const btn = document.getElementById('ratingBtn');
+  if(!btn) return;
+  const m = RATING_META[getRating(currentTopicId)];
+  btn.innerHTML = `<span class="rating-dot ${m.cls}">${m.dot}</span> ${m.label}`;
+}
+
+function showTopic(id){
+  const found = findTopic(id);
+  if(!found) return;
+  currentTopicId = id; currentView = 'topic';
+  openGroups[found.section.id] = true;
+  saveJSON(LS_OPEN_GROUPS, openGroups);
+  const {topic, section} = found;
+  const main = document.getElementById('main');
+  main.innerHTML = `
+    <div style="font-size:.78rem;color:var(--text-muted);margin-bottom:6px;">${section.title}</div>
+    <div class="card">
+      <div class="topic-header">
+        <h2>${topic.title}</h2>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <button class="rating-btn" id="ratingBtn" title="Eigene Einschätzung – klicken zum Ändern"></button>
+          <label class="learned-toggle"><input type="checkbox" id="learnedCb"> als gelernt markieren</label>
+        </div>
+      </div>
+      <div class="topic-body">${topic.body}</div>
+      ${topic.mnemonic ? `<div class="mnemonic">🧠 ${topic.mnemonic}</div>` : ''}
+    </div>
+    <div id="topicNavButtons" style="display:flex;justify-content:space-between;gap:10px;"></div>
+  `;
+  renderTopicLearnedToggle();
+  renderRatingButton();
+  document.getElementById('ratingBtn').addEventListener('click', ()=>{
+    cycleRating(id);
+    renderRatingButton();
+    renderNav();
+  });
+  document.getElementById('learnedCb').addEventListener('change', (e)=>{
+    progress[id] = e.target.checked;
+    saveJSON(LS_PROGRESS, progress);
+    renderOverallProgress();
+    renderNav();
+  });
+  renderNav();
+  window.scrollTo(0,0);
+}
+
+function renderStart(){
+  currentView = 'start'; currentTopicId = null;
+  const main = document.getElementById('main');
+  const total = totalTopics(); const learned = learnedCount();
+  const pct = total ? Math.round(learned/total*100) : 0;
+  let tiles = SECTIONS.map(sec=>{
+    const l = sec.topics.filter(t=>progress[t.id]).length;
+    return `<div class="start-tile" data-jump="${sec.topics[0].id}"><h3>${sec.title}</h3><div class="pct">${l} / ${sec.topics.length} Themen gelernt</div></div>`;
+  }).join('');
+  main.innerHTML = `
+    <div class="card">
+      <h2 style="color:var(--accent-dark);">Willkommen zurück 👋</h2>
+      <p>Diese Seite bündelt alle 5 Skripte für die Marketingmanagement-Klausur am <strong>11.07.</strong> Jedes Thema hat einen Bewertungs-Button (Header &amp; Seitenleiste) für deine eigene Einschätzung – klicken zum Durchschalten:</p>
+      <p>
+        <span class="rating-btn"><span class="rating-dot r-unset">○</span> Nicht bewertet</span> &nbsp;
+        <span class="rating-btn"><span class="rating-dot r-relevant">●</span> Klausurrelevant</span> &nbsp;
+        <span class="rating-btn"><span class="rating-dot r-eventuell">●</span> Eventuell relevant</span> &nbsp;
+        <span class="rating-btn"><span class="rating-dot r-nicht">●</span> Nicht klausurrelevant</span>
+      </p>
+      <p><strong>Gesamtfortschritt:</strong> ${learned} von ${total} Themen als gelernt markiert (${pct}%).</p>
+      <div class="start-grid">${tiles}</div>
+    </div>
+  `;
+  main.querySelectorAll('.start-tile').forEach(el=> el.addEventListener('click', ()=> showTopic(el.dataset.jump)));
+  renderNav();
+  window.scrollTo(0,0);
+}
+
+/* ---------- Aufgabe 1 ---------- */
+function renderTask1(){
+  currentView = 'task1'; currentTopicId = null;
+  const data = loadJSON(LS_TASK1, {q1:'',q2:'',q3:''});
+  const main = document.getElementById('main');
+  main.innerHTML = `
+    <div class="card">
+      <h2>Aufgabe 1 · Transferaufgabe Instagram</h2>
+      <p style="color:var(--text-muted);">Übe die Anwendung der Konsumentenverhaltens-Modelle auf ein konkretes Social-Media-Beispiel. Deine Eingaben werden automatisch lokal gespeichert.</p>
+      <div class="subq">
+        <label>1) Ein Modeunternehmen postet ein emotionales Reel auf Instagram. Erkläre anhand des Wirkungspfads <em>Aktivierung → Emotion → Motiv → Einstellung</em>, wie dieser Post im besten Fall zu einer Kaufhandlung führen kann.</label>
+        <textarea id="t1q1" placeholder="Deine Antwort...">${data.q1}</textarea>
+        <div class="save-hint" id="hint1"></div>
+      </div>
+      <div class="subq">
+        <label>2) Ordne das Ansehen und Liken von Instagram-Posts vor einem Kauf einer der vier Kaufentscheidungstypologien zu (extensiv / limitiert / habitualisiert / impulsiv) und begründe, welche Rolle das Konstrukt Involvement dabei spielt.</label>
+        <textarea id="t1q2" placeholder="Deine Antwort...">${data.q2}</textarea>
+        <div class="save-hint" id="hint2"></div>
+      </div>
+      <div class="subq">
+        <label>3) Entwickle anhand des Modells Markenidentität/Markenimage eine kurze Positionierungsidee für einen fiktiven Instagram-Shop – was müsste intern (Identität) festgelegt werden, damit extern (Image) der gewünschte Eindruck entsteht?</label>
+        <textarea id="t1q3" placeholder="Deine Antwort...">${data.q3}</textarea>
+        <div class="save-hint" id="hint3"></div>
+      </div>
+    </div>
+  `;
+  ['q1','q2','q3'].forEach((key,i)=>{
+    const ta = document.getElementById('t1'+key);
+    const hint = document.getElementById('hint'+(i+1));
+    let timer;
+    ta.addEventListener('input', ()=>{
+      clearTimeout(timer);
+      timer = setTimeout(()=>{
+        const cur = loadJSON(LS_TASK1, {q1:'',q2:'',q3:''});
+        cur[key] = ta.value;
+        saveJSON(LS_TASK1, cur);
+        hint.textContent = 'Gespeichert ✓ ' + new Date().toLocaleTimeString('de-DE');
+        hint.classList.add('show');
+      }, 400);
+    });
+  });
+  renderNav();
+  window.scrollTo(0,0);
+}
+
+/* ---------- Aufgabe 2 ---------- */
+function renderTask2(){
+  currentView = 'task2'; currentTopicId = null;
+  const own = loadJSON(LS_TASK2_OWN, {});
+  const main = document.getElementById('main');
+  main.innerHTML = `
+    <div class="card">
+      <h2>Aufgabe 2 · Begriffsdefinitionen (Karteikarten)</h2>
+      <p style="color:var(--text-muted);">Klicke auf einen Begriff, um die Musterdefinition aufzudecken. Formuliere darunter zusätzlich deine eigene Definition in eigenen Worten – wird automatisch gespeichert.</p>
+    </div>
+    <div id="fcList"></div>
+  `;
+  const list = document.getElementById('fcList');
+  FLASHCARDS.forEach((fc, idx)=>{
+    const card = document.createElement('div');
+    card.className = 'flashcard';
+    card.innerHTML = `
+      <div class="fc-face" data-idx="${idx}"><span>${fc.term}</span><span class="hint">Klicken zum Aufdecken ▾</span></div>
+      <div class="fc-def" data-def="${idx}">
+        <p><strong>Musterdefinition:</strong> ${fc.def}</p>
+        <div class="fc-own">
+          <label style="font-weight:600;font-size:.82rem;">Deine eigene Definition:</label>
+          <textarea data-own="${idx}" placeholder="In eigenen Worten...">${own[fc.term] || ''}</textarea>
+        </div>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+  list.querySelectorAll('.fc-face').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      const def = list.querySelector(`.fc-def[data-def="${el.dataset.idx}"]`);
+      def.classList.toggle('open');
+    });
+  });
+  list.querySelectorAll('textarea[data-own]').forEach(ta=>{
+    let timer;
+    ta.addEventListener('click', e=> e.stopPropagation());
+    ta.addEventListener('input', ()=>{
+      clearTimeout(timer);
+      timer = setTimeout(()=>{
+        const term = FLASHCARDS[ta.dataset.own].term;
+        const cur = loadJSON(LS_TASK2_OWN, {});
+        cur[term] = ta.value;
+        saveJSON(LS_TASK2_OWN, cur);
+      }, 400);
+    });
+  });
+  renderNav();
+  window.scrollTo(0,0);
+}
+
+/* ---------- Aufgabe 3 ---------- */
+function renderTask3(){
+  currentView = 'task3'; currentTopicId = null;
+  const data = loadJSON(LS_TASK3, {});
+  const main = document.getElementById('main');
+  main.innerHTML = `
+    <div class="card">
+      <h2>Aufgabe 3 · Fallstudien &amp; Anwendung</h2>
+      <p style="color:var(--text-muted);">Bearbeite die Szenarien im Freitext und klappe danach die Musterlösung auf, um dich selbst zu überprüfen.</p>
+    </div>
+    ${SCENARIOS.map(sc=>`
+      <div class="card scenario">
+        <h3>${sc.title}</h3>
+        <p>${sc.prompt}</p>
+        <textarea data-scenario="${sc.id}" placeholder="Deine Antwort...">${data[sc.id]||''}</textarea>
+        <div class="save-hint" id="hint-${sc.id}"></div>
+        <details class="solution"><summary>Musterlösung anzeigen</summary><div class="sol-body">${sc.solution}</div></details>
+      </div>
+    `).join('')}
+  `;
+  document.querySelectorAll('textarea[data-scenario]').forEach(ta=>{
+    let timer;
+    ta.addEventListener('input', ()=>{
+      clearTimeout(timer);
+      timer = setTimeout(()=>{
+        const cur = loadJSON(LS_TASK3, {});
+        cur[ta.dataset.scenario] = ta.value;
+        saveJSON(LS_TASK3, cur);
+        const hint = document.getElementById('hint-'+ta.dataset.scenario);
+        hint.textContent = 'Gespeichert ✓ ' + new Date().toLocaleTimeString('de-DE');
+        hint.classList.add('show');
+      }, 400);
+    });
+  });
+  renderNav();
+  window.scrollTo(0,0);
+}
+
+/* =========================================================
+   MOBILE SIDEBAR
+   ========================================================= */
+function closeSidebarMobile(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+document.getElementById('menuBtn').addEventListener('click', ()=>{
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+});
+document.getElementById('overlay').addEventListener('click', closeSidebarMobile);
+
+/* =========================================================
+   INIT
+   ========================================================= */
+if(Object.keys(openGroups).length===0){ openGroups[SECTIONS[0].id] = true; }
+renderOverallProgress();
+renderNav();
+renderStart();
+</script>
+</body>
+</html>
